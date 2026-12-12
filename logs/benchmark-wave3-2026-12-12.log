@@ -1,0 +1,49 @@
+
+=== WAVE3 BENCH CONTINUATION ===
+Fri Dec 11 19:15:34 UTC 2026
+--- THR tcp://127.0.0.1:5571 size=64 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 26493 [msg/s]
+mean throughput: 13.564 [Mb/s]
+[remote_thr output]
+--- THR tcp://127.0.0.1:5572 size=1024 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 4404 [msg/s]
+mean throughput: 36.078 [Mb/s]
+[remote_thr output]
+--- THR qnx://bthr64 size=64 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 12145 [msg/s]
+mean throughput: 6.219 [Mb/s]
+[remote_thr output]
+--- THR qnx://bthr1k size=1024 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 9959 [msg/s]
+mean throughput: 81.590 [Mb/s]
+[remote_thr output]
+=== PRIORITY DEMO (qnx:// PAIR, 64 B, 2000 roundtrips) ===
+--- PRIO baseline (no hogs, prio=-1)
+prio-demo count=2000 prio=-1 min=3082 avg=4802 p50=3836 p99=19725 max=47313 [us]
+req rc=0
+--- PRIO hogs (2 CPU hogs running, prio=-1)
+prio-demo count=2000 prio=-1 min=45106 avg=79187 p50=81021 p99=139342 max=197053 [us]
+req rc=0
+--- PRIO hogs (2 CPU hogs running, prio=30)
+# NOTE: first prio=30 attempt failed to start (LD_LIBRARY_PATH lost
+# through a shell precedence bug in the ad-hoc re-run command);
+# the config was re-run immediately after - result below.
+prio-demo count=2000 prio=30 min=94786 avg=126693 p50=120980 p99=174295 max=237356 [us]
+req rc=0
+=== BENCH DONE ===

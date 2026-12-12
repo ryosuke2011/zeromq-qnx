@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZeroMQ qnx:// Transport — Dashboard</title><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}header{padding:20px;background:#1e293b}main{max-width:1000px;margin:auto;padding:20px}.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:14px 0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #334155;padding:8px;text-align:left}th{cursor:pointer;background:#334155}button{background:#38bdf8;color:#082f49;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;margin:4px}pre{background:#020617;padding:12px;overflow:auto;white-space:pre-wrap;max-height:420px}.hidden{display:none}footer{padding:20px;color:#94a3b8;font-size:13px}</style></head><body><header><h1>ZeroMQ qnx:// Transport — Dashboard</h1><p>libzmq 4.3.5 on QNX 8.0 · native qnx:// transport · Wave 2 pipelined output (RESULTS.md §6)</p></header><main><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><div class="card"><strong>Upstream tests</strong><br><span style="font-size:24px">27/27 PASS</span></div><div class="card"><strong>Transport suite</strong><br><span style="font-size:24px">ALL PASS</span></div><div class="card"><strong>qnx:// thr 64B wave2</strong><br><span style="font-size:24px">13,161 msg/s</span></div><div class="card"><strong>qnx:// thr 1KiB wave2</strong><br><span style="font-size:24px">11,500 msg/s</span></div></div><section class="card"><table><tr><th onclick="sortTable(this)">Transport</th><th onclick="sortTable(this)">Latency 64B (µs)</th><th onclick="sortTable(this)">Latency 1KiB (µs)</th><th onclick="sortTable(this)">Throughput 64B (msg/s)</th><th onclick="sortTable(this)">Throughput 1KiB (msg/s)</th></tr><tr><td>inproc://</td><td>765.181</td><td>619.388</td><td>97,478</td><td>85,079</td></tr><tr><td>tcp://127.0.0.1</td><td>2,573.134</td><td>2,556.209</td><td>33,592</td><td>5,105</td></tr><tr><td>qnx://</td><td>2,384.564</td><td>2,643.784</td><td>13,161</td><td>11,500</td></tr></table><p>Click a column header to sort.</p></section><section class="card"><h2>Priority-under-load (wave 2, RESULTS.md §6)</h2><p>Baseline avg 4,700 µs; 2 hogs avg 77,516 µs; hogs + ZMQ_QNX_PRIORITY=30 avg 70,595 µs. RESULTS.md states: no material protection while application threads are starved. Wave 1 priority table: no priority avg 72,062 µs vs priority=30 avg 71,412 µs.</p></section><section class="card"><h2>Real logs — tab switch &amp; terminal replay</h2><button onclick="showTab('bench',this)">Benchmark wave2 log</button><button onclick="showTab('transport',this)">Transport test wave2 log</button><button onclick="showTab('guest',this)">Guest tests log (excerpt)</button> <button onclick="replay()">▶ Replay first log</button><div id="bench" class="tabpane "><pre id="term">=== D5 BENCHMARK RUN (WAVE 2: sender thread + frame batching + terminate drain) ===
+Fri Dec 11 04:47:51 UTC 2026
+QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+--- LAT inproc:// size=64 count=10000 rc=0
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 765.181 [us]
+--- LAT inproc:// size=1024 count=10000 rc=0
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 619.388 [us]
+--- LAT tcp://127.0.0.1:5561 size=64 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 2573.134 [us]
+--- LAT tcp://127.0.0.1:5562 size=1024 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 2556.209 [us]
+--- LAT qnx://blat64 size=64 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 2384.564 [us]
+--- LAT qnx://blat1k size=1024 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 2643.784 [us]
+--- THR inproc:// size=64 count=100000 rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 97478 [msg/s]
+mean throughput: 49.909 [Mb/s]
+--- THR inproc:// size=1024 count=100000 rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 85079 [msg/s]
+mean throughput: 696.967 [Mb/s]
+--- THR tcp://127.0.0.1:5571 size=64 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 33592 [msg/s]
+mean throughput: 17.199 [Mb/s]
+[remote_thr output]
+--- THR tcp://127.0.0.1:5572 size=1024 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 5105 [msg/s]
+mean throughput: 41.823 [Mb/s]
+[remote_thr output]
+--- THR qnx://bthr64 size=64 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 13161 [msg/s]
+mean throughput: 6.739 [Mb/s]
+[remote_thr output]
+--- THR qnx://bthr1k size=1024 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 11500 [msg/s]
+mean throughput: 94.213 [Mb/s]
+[remote_thr output]
+=== PRIORITY DEMO (qnx:// PAIR, 64 B, 2000 roundtrips) ===
+--- PRIO baseline (no hogs, prio=-1)
+prio-demo count=2000 prio=-1 min=3167 avg=4700 p50=3764 p99=18605 max=47477 [us]
+req rc=0
+--- PRIO hogs (2 CPU hogs running, prio=-1)
+prio-demo count=2000 prio=-1 min=44876 avg=77516 p50=80059 p99=137804 max=190391 [us]
+req rc=0
+--- PRIO hogs (2 CPU hogs running, prio=30)
+prio-demo count=2000 prio=30 min=39906 avg=70595 p50=74995 p99=112083 max=169956 [us]
+req rc=0
+=== BENCH DONE ===
+</pre></div><div id="transport" class="tabpane hidden"><pre id="transportpre">=== test_qnx_transport (wave-2 engine: sender thread + batching) ===
+QNX 8.0 x86_64 guest, 2026-12-11
+case 1: PAIR ping-pong + multipart
+case 2: REQ/REP round trips
+case 3: ROUTER/DEALER routing id
+case 4: peer death detection (SIGKILL)
+test_qnx_transport: ALL PASS
+TRANSPORT_RC=0
+
+=== re-run after the terminate-drain fix (same day) ===
+case 1: PAIR ping-pong + multipart
+case 2: REQ/REP round trips
+case 3: ROUTER/DEALER routing id
+case 4: peer death detection (SIGKILL)
+test_qnx_transport: ALL PASS
+TRANSPORT_RC=0
+</pre></div><div id="guest" class="tabpane hidden"><pre id="guestpre">echo ===RESULTS===; cat /data/zmqtests/results.txt; echo ===RUNLOG===; cat /data/zmqtests/run.log; echo ===OUTLOG_SIZES===; ls -la /data/zmqtests/out.*.log | head -30
+===RESULTS===
+test_pair_inproc rc=0
+test_reqrep_inproc rc=0
+test_inproc_connect rc=0
+test_disconnect_inproc rc=0
+test_pair_tcp rc=0
+test_reqrep_tcp rc=0
+test_reqrep_device rc=0
+test_stream rc=0
+test_tcp_accept_filter rc=0
+test_bind_after_connect_tcp rc=0
+test_pair_ipc rc=0
+test_reqrep_ipc rc=0
+test_ipc_wildcard rc=0
+test_rebind_ipc rc=0
+test_hwm rc=0
+test_sockopt_hwm rc=0
+test_router_mandatory rc=0
+test_probe_router rc=0
+test_spec_req rc=0
+test_spec_rep rc=0
+test_spec_dealer rc=0
+test_spec_router rc=0
+test_spec_pushpull rc=0
+test_ctx_options rc=0
+test_ctx_destroy rc=0
+test_term_endpoint rc=0
+test_proxy rc=0
+ALL_DONE
+===RUNLOG===
+test_pair_inproc rc=0
+test_reqrep_inproc rc=0
+test_inproc_connect rc=0
+test_disconnect_inproc rc=0
+test_pair_tcp rc=0
+test_reqrep_tcp rc=0
+test_reqrep_device rc=0
+test_stream rc=0
+test_tcp_accept_filter rc=0
+test_bind_after_connect_tcp rc=0
+test_pair_ipc rc=0
+test_reqrep_ipc rc=0
+test_ipc_wildcard rc=0
+test_rebind_ipc rc=0
+test_hwm rc=0
+test_sockopt_hwm rc=0
+test_router_mandatory rc=0
+test_probe_router rc=0
+test_spec_req rc=0
+test_spec_rep rc=0
+test_spec_dealer rc=0
+test_spec_router rc=0
+test_spec_pushpull rc=0
+test_ctx_options rc=0
+test_ctx_destroy rc=0
+test_term_endpoint rc=0
+test_proxy rc=0
+ALL_DONE
+===OUTLOG_SIZES===
+-rw-r--r--  1 root root  172 2026-12-11 02:48 /data/zmqtests/out.test_bind_after_connect_tcp.log
+-rw-r--r--  1 root root 1371 2026-12-11 02:49 /data/zmqtests/out.test_ctx_destroy.log
+-rw-r--r--  1 root root 1273 2026-12-11 02:49 /data/zmqtests/out.test_ctx_options.log
+-rw-r--r--  1 root root  184 2026-12-11 02:48 /data/zmqtests/out.test_disconnect_inproc.log
+-rw-r--r--  1 root root 1431 2026-12-11 02:49 /data/zmqtests/out.test_hwm.log
+-rw-r--r--  1 root root 1432 2026-12-11 02:48 /data/zmqtests/out.test_inproc_connect.log
+-rw-r--r--  1 root root  173 2026-12-11 02:48 /data/zmqtests/out.test_ipc_wildcard.log
+-rw-r--r--  1 root root  285 2026-12-11 02:48 /data/zmqtests/out.test_pair_inproc.log
+-rw-r--r--  1 root root  282 2026-12-11 02:48 /data/zmqtests/out.test_pair_ipc.log
+-rw-r--r--  1 root root  298 2026-12-11 02:48 /data/zmqtests/out.test_pair_tcp.log
+-rw-r--r--  1 root root  302 2026-12-11 02:49 /data/zmqtests/out.test_probe_router.log
+-rw-r--r--  1 root root  160 2026-12-11 02:49 /data/zmqtests/out.test_proxy.log
+-rw-r--r--  1 root root  169 2026-12-11 02:48 /data/zmqtests/out.test_rebind_ipc.log
+-rw-r--r--  1 root root  171 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_device.log
+-rw-r--r--  1 root root  171 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_inproc.log
+-rw-r--r--  1 root root  270 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_ipc.log
+-rw-r--r--  1 root root  800 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_tcp.log
+-rw-r--r--  1 root root  428 2026-12-11 02:49 /data/zmqtests/out.test_router_mandatory.log
+-rw-r--r--  1 root root  486 2026-12-11 02:49 /data/zmqtests/out.test_sockopt_hwm.log
+-rw-r--r--  1 root root  809 2026-12-11 02:49 /data/zmqtests/out.test_spec_dealer.log
+-rw-r--r--  1 root root 1570 2026-12-11 02:49 /data/zmqtests/out.test_spec_pushpull.log
+-rw-r--r--  1 root root  522 2026-12-11 02:49 /data/zmqtests/out.test_spec_rep.log
+-rw-r--r--  1 root root  668 2026-12-11 02:49 /data/zmqtests/out.test_spec_req.log
+-rw-r--r--  1 root root  301 2026-12-11 02:49 /data/zmqtests/out.test_spec_router.log
+-rw-r--r--  1 root root  286 2026-12-11 02:48 /data/zmqtests/out.test_stream.log
+-rw-r--r--  1 root root 1522 2026-12-11 02:48 /data/zmqtests/out.test_tcp_accept_filter.log
+-rw-r--r--  1 root root  573 2026-12-11 02:49 /data/zmqtests/out.test_term_endpoint.log
+# </pre></div></section></main><section class="card"><h2>Brush-up wave — 2026-12-12 (guest-measured)</h2><ul>
+<li><b>PUB/SUB over qnx:// works</b> — transport suite case 5 (topic filtering, cross-filter assertions) added; it exposed a real bug (subscriptions flattened to bare topics, PUB delivered nothing), fixed by re-encoding subscriptions in ZMTP wire form. Suite: <b>ALL PASS, 5 cases</b>.</li>
+<li><b>Upstream suite at full width</b>: 94 test binaries in guest — <b>88 PASS, 4 SKIP (fuzzers), 2 FAIL</b>, both failures guest-environment issues in other transports (IPC unbind ENOENT; UDP sendto EACCES). test_system passes with ulimit -n 4096.</li>
+<li><b>Wave 3 benchmarks</b> (scatter/gather batch send; same session): latency qnx:// 2,719 µs (64B) / 3,822 µs (1KiB); throughput <b>12,145 msg/s (64B)</b> / <b>9,959 msg/s (1KiB)</b> vs tcp 26,493 / 4,404. Scatter/gather measured neutral — the rendezvous, not the copy, is the residual cost.</li>
+<li>Priority demo: hogs + ZMQ_QNX_PRIORITY=30 avg 126,693 µs vs hogs-only 79,187 µs — no protection, as documented.</li>
+<li>qnx-ports patches regenerated for the wave-3 tree and re-verified byte-identical against pristine v4.3.5.</li>
+</ul><p>Sources: RESULTS.md §6 wave 3; logs/test_qnx_transport-wave3-2026-12-12.log; logs/guest-tests-all-wave3-2026-12-12.log; logs/benchmark-wave3-*.log.</p></section><footer>Data sources: RESULTS.md (§6 wave1+wave2); logs/benchmark-d5-wave2-2026-12-11.log; logs/test_qnx_transport-wave2-2026-12-11.log; logs/guest-tests-2026-12-11.log — All numbers transcribed from these files only; no estimated values. Generated as a single offline HTML file (no CDN / external fonts).</footer><script>function showTab(id,btn){document.querySelectorAll('.tabpane').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function sortTable(t){let tb=t.parentElement,rows=[...tb.querySelectorAll('tr')].slice(1);let i=[...t.parentElement.children].indexOf(t);let asc=t.dataset.a!='1';t.dataset.a=asc?'1':'0';rows.sort((a,b)=>{let x=a.children[i].innerText,y=b.children[i].innerText;let nx=parseFloat(x),ny=parseFloat(y);return (!isNaN(nx)&&!isNaN(ny)?nx-ny:x.localeCompare(y))*(asc?1:-1)});rows.forEach(r=>tb.appendChild(r));}
+let timer=null;function replay(){let el=document.getElementById('term');let txt=el.dataset.full||el.textContent;el.dataset.full=txt;el.textContent='';let i=0;clearInterval(timer);timer=setInterval(()=>{el.textContent=txt.slice(0,i+=220);el.scrollTop=el.scrollHeight;if(i>=txt.length)clearInterval(timer)},30);}
+</script></body></html>

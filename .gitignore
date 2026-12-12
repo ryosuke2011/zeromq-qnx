@@ -1,0 +1,14 @@
+# CMake build trees (per-arch, regenerable)
+/src/libzmq/build-x86_64/
+/src/libzmq/build-tests-x86_64/
+/src/libzmq/build-aarch64le/
+
+# QEMU guest staging output (built binaries staged for deployment)
+/guest/
+
+# Forge scratch-project build output
+/forge-project/build/
+/forge-project-broken/build/
+
+__pycache__/
+*.pyc

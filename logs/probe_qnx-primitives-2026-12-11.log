@@ -1,0 +1,26 @@
+# Primitives probe (probe_qnx.c, plain QNX C, no libzmq), guest run
+# 2026-12-11. Captured from the guest console.
+
+## destroy test (ChannelDestroy vs blocked MsgReceive, peer coid attached)
+DESTROY-TEST receiver woke: rcvid=-1 errno=3
+DESTROY-TEST ChannelDestroy rc=0 errno=0 (peer coid=3 attached)
+DESTROY-TEST join rc=0 (thread exited)
+
+## server (name_attach "probe-a", HELLO -> dedicated data channel -> READY)
+SERVER attached chid=1
+SERVER MsgRead rest=224 (want 224)
+SERVER HELLO type=1 len=276 srcmsglen=288 reply_pid=3108880 reply_chid=1
+SERVER data_chid=2 back_coid=0 errno=0
+SERVER MsgReply rc=0 errno=0
+SERVER DATA type=3 flags=0 len=5 payload='hello'
+# after kill -9 of the client process:
+SERVER PULSE code=-33 scoid=65538
+SERVER DISCONNECT DETECTED
+
+## client (ChannelCreate + name_open + HELLO + MsgSendv DATA)
+CLIENT chid=1
+CLIENT name_open coid=1073741825 errno=0
+CLIENT HELLO MsgSend rc=0 errno=0 ready.type=2 ready.pid=3092482 ready.chid=2
+CLIENT data coid=3 errno=0
+CLIENT MsgSendv DATA rc=0 errno=0
+CLIENT waiting to be killed

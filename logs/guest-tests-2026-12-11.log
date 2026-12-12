@@ -1,0 +1,88 @@
+echo ===RESULTS===; cat /data/zmqtests/results.txt; echo ===RUNLOG===; cat /data/zmqtests/run.log; echo ===OUTLOG_SIZES===; ls -la /data/zmqtests/out.*.log | head -30
+===RESULTS===
+test_pair_inproc rc=0
+test_reqrep_inproc rc=0
+test_inproc_connect rc=0
+test_disconnect_inproc rc=0
+test_pair_tcp rc=0
+test_reqrep_tcp rc=0
+test_reqrep_device rc=0
+test_stream rc=0
+test_tcp_accept_filter rc=0
+test_bind_after_connect_tcp rc=0
+test_pair_ipc rc=0
+test_reqrep_ipc rc=0
+test_ipc_wildcard rc=0
+test_rebind_ipc rc=0
+test_hwm rc=0
+test_sockopt_hwm rc=0
+test_router_mandatory rc=0
+test_probe_router rc=0
+test_spec_req rc=0
+test_spec_rep rc=0
+test_spec_dealer rc=0
+test_spec_router rc=0
+test_spec_pushpull rc=0
+test_ctx_options rc=0
+test_ctx_destroy rc=0
+test_term_endpoint rc=0
+test_proxy rc=0
+ALL_DONE
+===RUNLOG===
+test_pair_inproc rc=0
+test_reqrep_inproc rc=0
+test_inproc_connect rc=0
+test_disconnect_inproc rc=0
+test_pair_tcp rc=0
+test_reqrep_tcp rc=0
+test_reqrep_device rc=0
+test_stream rc=0
+test_tcp_accept_filter rc=0
+test_bind_after_connect_tcp rc=0
+test_pair_ipc rc=0
+test_reqrep_ipc rc=0
+test_ipc_wildcard rc=0
+test_rebind_ipc rc=0
+test_hwm rc=0
+test_sockopt_hwm rc=0
+test_router_mandatory rc=0
+test_probe_router rc=0
+test_spec_req rc=0
+test_spec_rep rc=0
+test_spec_dealer rc=0
+test_spec_router rc=0
+test_spec_pushpull rc=0
+test_ctx_options rc=0
+test_ctx_destroy rc=0
+test_term_endpoint rc=0
+test_proxy rc=0
+ALL_DONE
+===OUTLOG_SIZES===
+-rw-r--r--  1 root root  172 2026-12-11 02:48 /data/zmqtests/out.test_bind_after_connect_tcp.log
+-rw-r--r--  1 root root 1371 2026-12-11 02:49 /data/zmqtests/out.test_ctx_destroy.log
+-rw-r--r--  1 root root 1273 2026-12-11 02:49 /data/zmqtests/out.test_ctx_options.log
+-rw-r--r--  1 root root  184 2026-12-11 02:48 /data/zmqtests/out.test_disconnect_inproc.log
+-rw-r--r--  1 root root 1431 2026-12-11 02:49 /data/zmqtests/out.test_hwm.log
+-rw-r--r--  1 root root 1432 2026-12-11 02:48 /data/zmqtests/out.test_inproc_connect.log
+-rw-r--r--  1 root root  173 2026-12-11 02:48 /data/zmqtests/out.test_ipc_wildcard.log
+-rw-r--r--  1 root root  285 2026-12-11 02:48 /data/zmqtests/out.test_pair_inproc.log
+-rw-r--r--  1 root root  282 2026-12-11 02:48 /data/zmqtests/out.test_pair_ipc.log
+-rw-r--r--  1 root root  298 2026-12-11 02:48 /data/zmqtests/out.test_pair_tcp.log
+-rw-r--r--  1 root root  302 2026-12-11 02:49 /data/zmqtests/out.test_probe_router.log
+-rw-r--r--  1 root root  160 2026-12-11 02:49 /data/zmqtests/out.test_proxy.log
+-rw-r--r--  1 root root  169 2026-12-11 02:48 /data/zmqtests/out.test_rebind_ipc.log
+-rw-r--r--  1 root root  171 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_device.log
+-rw-r--r--  1 root root  171 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_inproc.log
+-rw-r--r--  1 root root  270 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_ipc.log
+-rw-r--r--  1 root root  800 2026-12-11 02:48 /data/zmqtests/out.test_reqrep_tcp.log
+-rw-r--r--  1 root root  428 2026-12-11 02:49 /data/zmqtests/out.test_router_mandatory.log
+-rw-r--r--  1 root root  486 2026-12-11 02:49 /data/zmqtests/out.test_sockopt_hwm.log
+-rw-r--r--  1 root root  809 2026-12-11 02:49 /data/zmqtests/out.test_spec_dealer.log
+-rw-r--r--  1 root root 1570 2026-12-11 02:49 /data/zmqtests/out.test_spec_pushpull.log
+-rw-r--r--  1 root root  522 2026-12-11 02:49 /data/zmqtests/out.test_spec_rep.log
+-rw-r--r--  1 root root  668 2026-12-11 02:49 /data/zmqtests/out.test_spec_req.log
+-rw-r--r--  1 root root  301 2026-12-11 02:49 /data/zmqtests/out.test_spec_router.log
+-rw-r--r--  1 root root  286 2026-12-11 02:48 /data/zmqtests/out.test_stream.log
+-rw-r--r--  1 root root 1522 2026-12-11 02:48 /data/zmqtests/out.test_tcp_accept_filter.log
+-rw-r--r--  1 root root  573 2026-12-11 02:49 /data/zmqtests/out.test_term_endpoint.log
+# 

@@ -1,0 +1,16 @@
+=== test_qnx_transport (wave-2 engine: sender thread + batching) ===
+QNX 8.0 x86_64 guest, 2026-12-11
+case 1: PAIR ping-pong + multipart
+case 2: REQ/REP round trips
+case 3: ROUTER/DEALER routing id
+case 4: peer death detection (SIGKILL)
+test_qnx_transport: ALL PASS
+TRANSPORT_RC=0
+
+=== re-run after the terminate-drain fix (same day) ===
+case 1: PAIR ping-pong + multipart
+case 2: REQ/REP round trips
+case 3: ROUTER/DEALER routing id
+case 4: peer death detection (SIGKILL)
+test_qnx_transport: ALL PASS
+TRANSPORT_RC=0

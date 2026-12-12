@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QNX Forge report - zmq-forge</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 2em auto; max-width: 960px; padding: 0 1em; color: #1a1a1a; }
+h1 { font-size: 1.5em; margin-bottom: 0.2em; }
+h2 { font-size: 1.15em; margin-top: 1.6em; border-bottom: 2px solid #ddd; padding-bottom: 0.2em; }
+table { border-collapse: collapse; width: 100%; margin: 0.6em 0; }
+th, td { border: 1px solid #ccc; padding: 0.35em 0.6em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; word-break: break-all; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 0.7em; overflow-x: auto; font-size: 0.85em; }
+.badge { display: inline-block; padding: 0.15em 0.7em; border-radius: 0.8em; color: #fff; font-weight: bold; }
+.pass { background: #1a7f37; } .fail { background: #cf222e; }
+.chip { display: inline-block; min-width: 3.2em; text-align: center; padding: 0.05em 0.4em; border-radius: 0.3em; color: #fff; font-weight: bold; font-size: 0.85em; }
+.meta { color: #555; }
+</style></head><body>
+<h1>QNX Forge report - zmq-forge</h1>
+<p><span class="badge pass">PASS</span> all stages passed</p>
+<p class="meta">Started: 2026-12-11T20:27:44+0000</p>
+<h2>Stages</h2><table><tr><th>Stage</th><th>Status</th><th>Seconds</th><th>Details</th></tr>
+<tr><td>build</td><td><span class="chip pass">OK</span></td><td>0.1</td><td>rc=0</td></tr>
+<tr><td>boot</td><td><span class="chip pass">OK</span></td><td>0.0</td><td>guest reused</td></tr>
+<tr><td>deploy</td><td><span class="chip pass">OK</span></td><td>-</td><td>15 files deployed</td></tr>
+<tr><td>test</td><td><span class="chip pass">OK</span></td><td>17.63</td><td></td></tr>
+</table>
+<h2>Guest test results (12/12 PASS)</h2>
+<table><tr><th>Result</th><th>Test</th></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_pair_inproc</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_reqrep_inproc</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_inproc_connect</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_pair_tcp</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_reqrep_tcp</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_stream</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_pair_ipc</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_reqrep_ipc</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_hwm</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_ctx_options</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_term_endpoint</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>test_proxy</td></tr>
+</table>
+<h2>Artifacts (14)</h2>
+<table><tr><th>File</th><th>Size</th><th>SHA-256</th></tr>
+<tr><td>build/libzmq.so.5</td><td>1.1 MiB (1164144 B)</td><td class="mono">a294219050a2234ee3f2fb6a28817e36c167f021abd9aea25f895c94fd2c0a1d</td></tr>
+<tr><td>build/libzmq.so.5.2.5</td><td>1.1 MiB (1164144 B)</td><td class="mono">a294219050a2234ee3f2fb6a28817e36c167f021abd9aea25f895c94fd2c0a1d</td></tr>
+<tr><td>build/test_ctx_options</td><td>53.3 KiB (54592 B)</td><td class="mono">9e49dbdfb0034e44d9b6dd1959a5fa5dac373c7cefb4be4bc6114aedd2d5a7f6</td></tr>
+<tr><td>build/test_hwm</td><td>53.7 KiB (54960 B)</td><td class="mono">2ccfae15236b400130ac902f0ff905b8cfdaf5283f8781bc102c6ae54070a0da</td></tr>
+<tr><td>build/test_inproc_connect</td><td>57.6 KiB (58976 B)</td><td class="mono">c424903fa0a91193e6e68550bbe8caa94f37fd0e02e8f3bbeb79f580fc690d7d</td></tr>
+<tr><td>build/test_pair_inproc</td><td>48.9 KiB (50056 B)</td><td class="mono">bc4e9a7cba5fbe601e1ef303ca9795e1fd3b2c719695791b5852dc475124d36e</td></tr>
+<tr><td>build/test_pair_ipc</td><td>57.2 KiB (58592 B)</td><td class="mono">9dec90046a7c5d83aff0345e7a40f716710c125bb222e01e8da942fce918494a</td></tr>
+<tr><td>build/test_pair_tcp</td><td>48.9 KiB (50024 B)</td><td class="mono">aed2fab43255478b8da5282c9fed02800e7491304e0d836fc419ce381008a047</td></tr>
+<tr><td>build/test_proxy</td><td>61.3 KiB (62760 B)</td><td class="mono">d218d3b5591066ab6f07fce6cf19a56abf0c3a32dfdab3db74675c4a0e573c67</td></tr>
+<tr><td>build/test_reqrep_inproc</td><td>48.8 KiB (49920 B)</td><td class="mono">924756c28d54a34b867efc0b582738e229f58b62e0c48e7957a9741ec962bb72</td></tr>
+<tr><td>build/test_reqrep_ipc</td><td>56.8 KiB (58192 B)</td><td class="mono">868a878d81180bfe3fcec71a84792961dc23b0ace6a6af1bb8fb1fee37370a0e</td></tr>
+<tr><td>build/test_reqrep_tcp</td><td>53.3 KiB (54592 B)</td><td class="mono">74097a19b65b2c0aced15e4afa418433f755d279d8d93515a71e2c73dce9bc04</td></tr>
+<tr><td>build/test_stream</td><td>57.1 KiB (58440 B)</td><td class="mono">6d9c5159e9834905f83267df3895497a90baa3cad6dd45f9d8fb8adb8f8d9dab</td></tr>
+<tr><td>build/test_term_endpoint</td><td>53.1 KiB (54360 B)</td><td class="mono">db6720d1f28847cc60d2c01e58115669cb4bdff1248cb8039a8bfa468c18a235</td></tr>
+</table>
+<h2>Deployed files</h2><ul>
+<li>build/libzmq.so.5</li>
+<li>build/libzmq.so.5.2.5</li>
+<li>build/test_ctx_options</li>
+<li>build/test_hwm</li>
+<li>build/test_inproc_connect</li>
+<li>build/test_pair_inproc</li>
+<li>build/test_pair_ipc</li>
+<li>build/test_pair_tcp</li>
+<li>build/test_proxy</li>
+<li>build/test_reqrep_inproc</li>
+<li>build/test_reqrep_ipc</li>
+<li>build/test_reqrep_tcp</li>
+<li>build/test_stream</li>
+<li>build/test_term_endpoint</li>
+<li>guest-test.sh</li>
+</ul>
+<h2>Build log (tail)</h2><pre>rm -rf build
+mkdir -p build
+cp ../guest/stage/test_pair_inproc ../guest/stage/test_reqrep_inproc ../guest/stage/test_inproc_connect ../guest/stage/test_pair_tcp ../guest/stage/test_reqrep_tcp ../guest/stage/test_stream ../guest/stage/test_pair_ipc ../guest/stage/test_reqrep_ipc ../guest/stage/test_hwm ../guest/stage/test_ctx_options ../guest/stage/test_term_endpoint ../guest/stage/test_proxy ../guest/stage/libzmq.so.5.2.5 ../guest/stage/libzmq.so.5 build/
+chmod +x build/test_pair_inproc build/test_reqrep_inproc build/test_inproc_connect build/test_pair_tcp build/test_reqrep_tcp build/test_stream build/test_pair_ipc build/test_reqrep_ipc build/test_hwm build/test_ctx_options build/test_term_endpoint build/test_proxy
+make: Leaving directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-zeromq/forge-project&#x27;</pre>
+<h2>Guest test transcript (tail)</h2><pre>
+FORGE-BEGIN-TEST
+FORGE-RESULT: PASS test_pair_inproc
+FORGE-RESULT: PASS test_reqrep_inproc
+FORGE-RESULT: PASS test_inproc_connect
+FORGE-RESULT: PASS test_pair_tcp
+FORGE-RESULT: PASS test_reqrep_tcp
+FORGE-RESULT: PASS test_stream
+FORGE-RESULT: PASS test_pair_ipc
+FORGE-RESULT: PASS test_reqrep_ipc
+FORGE-RESULT: PASS test_hwm
+FORGE-RESULT: PASS test_ctx_options
+FORGE-RESULT: PASS test_term_endpoint
+FORGE-RESULT: PASS test_proxy
+FORGE-END-TEST rc=0</pre>
+<p class="meta">Generated by QNX Forge (qnxforge.py). Hashes and sizes are those recorded in report.json for the artifacts that were deployed to the guest.</p>
+</body></html>

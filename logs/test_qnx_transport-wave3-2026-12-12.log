@@ -1,0 +1,8 @@
+
+case 1: PAIR ping-pong + multipart
+case 2: REQ/REP round trips
+case 3: ROUTER/DEALER routing id
+case 4: peer death detection (SIGKILL)
+case 5: PUB/SUB topic filtering
+test_qnx_transport: ALL PASS
+RC=0

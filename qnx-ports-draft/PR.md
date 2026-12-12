@@ -1,0 +1,101 @@
+# Draft PR text — qnx-ports/build-files (NOT submitted)
+
+**Title**: Add ZeroMQ (libzmq 4.3.5) port with native QNX `qnx://` transport
+
+---
+
+## Summary
+
+This PR adds a port of **libzmq 4.3.5** for QNX 8.0 (SDP 8.0),
+plus a new first-class ZeroMQ transport implemented on QNX
+native message passing.
+
+Upstream ships a 4.3.4-era build-system wrapper (`build_qnx/`)
+and a single `ZMQ_HAVE_QNXNTO` ifdef, but no maintained QNX
+build and no QNX-native transport: today, two QNX processes
+talking ZeroMQ pay for a full TCP loopback stack. This port
+fixes both halves.
+
+### The port
+
+- Standalone CMake build driven by the port Makefile
+  (x86_64 + aarch64le). The library itself builds with zero
+  source changes; one toolchain quirk is handled in the
+  Makefile (upstream derives `ntoaarch64le-ar`; SDP 8.0 ships
+  `ntoaarch64-ar`, so `CMAKE_AR`/`CMAKE_RANLIB` are
+  overridden for aarch64le).
+- Configuration: `WITH_LIBSODIUM=OFF` (libsodium is not
+  ported — no CURVE), `ENABLE_WS=OFF` (WS builds but is not
+  guest-tested), `ENABLE_DRAFTS=OFF`.
+
+### The `qnx://` transport (new code, ~2k lines in libzmq)
+
+- Endpoints are `name_attach` names (`qnx://ctrl-bus` →
+  `/dev/name/local/ctrl-bus`): discoverable and debuggable
+  with standard QNX tooling.
+- Frame-faithful: frames travel in QNX messages with a
+  12-byte header — singly (DATA form), or coalesced by the
+  wave-2 pipelined output path (dedicated sender thread +
+  bounded queue) into one BATCH message carrying up to 32
+  already-queued frames; the receiver splits batches back
+  into individual frames in order, so multipart structure
+  survives bit-exact, no ZMTP stream framing emulated
+  (same architectural choice as upstream's UDP engine).
+- Peer death: channels are created with
+  `_NTO_CHF_DISCONNECT`; a dying peer (exit, crash, `kill -9`)
+  delivers `_PULSE_CODE_DISCONNECT` and the session is torn
+  down immediately — no heartbeat timeouts, no half-open
+  state.
+- Priority inheritance is intrinsic to `MsgSend`; the new
+  `ZMQ_QNX_PRIORITY` socket option (id 125) pins the engine
+  reader-thread priority.
+- Integration follows upstream's own extension points
+  (address union, `socket_base` dispatch, session lifecycle,
+  options plumbing, CMake gating on `CMAKE_SYSTEM_NAME=QNX`).
+
+## Testing (QNX 8.0.0, QEMU x86_64 guest)
+
+- Upstream test suite subset run **in the guest**:
+  **27/27 PASS** (inproc 4/4, tcp 6/6, ipc 4/4, common 13/13;
+  108 test binaries built)
+- New `tests/test_qnx_transport.cpp`: **ALL PASS** —
+  PAIR ping-pong + 3-part multipart, REQ/REP round trips,
+  ROUTER/DEALER routing-id, peer `kill -9` →
+  `ZMQ_EVENT_DISCONNECTED`
+- aarch64le: cross-build succeeds (ELF verified).
+  **Execution not verified** — the free SDP cannot build an
+  aarch64 guest image (no aarch64 startup).
+
+Raw logs for every figure above are available in the project
+repository (RESULTS.md / logs/).
+
+## Limitations (stated, not hidden)
+
+- No CURVE (libsodium not ported)
+- PUB/SUB over `qnx://` is guest-tested (transport suite
+  case 5, ALL PASS since the 2026-12-12 subscription-encoding
+  fix — see RESULTS.md §6 wave 3)
+- Benchmarks **are measured** (RESULTS.md §6, raw logs in
+  `logs/`; QEMU guest — all absolute values include QEMU
+  TCG emulation overhead, so only the transport-to-transport
+  comparison under identical conditions is meaningful).
+  With the wave-2 pipelined output path: throughput
+  13,161 msg/s at 64 B — still behind TCP loopback
+  (33,592 msg/s) — and 11,500 msg/s at 1 KiB, ahead of TCP
+  (5,105 msg/s); latency at 64 B beats TCP (2,385 µs vs
+  2,573 µs average round trip). The `ZMQ_QNX_PRIORITY`
+  option showed **no material effect** in the
+  priority-under-load demo as measured.
+- Validation is QEMU x86_64 guest only
+
+## Checklist
+
+- [ ] Port builds for x86_64 and aarch64le under SDP 8.0
+- [ ] Patch set regenerated from the working tree and split
+      per repo conventions (see PATCHES.md inventory)
+- [ ] Layout reconciled with current build-files conventions
+
+---
+
+*Draft prepared 2026-12-11 for the QNX Global Hackathon
+(Open-Source Contribution & Ports). Not yet submitted.*

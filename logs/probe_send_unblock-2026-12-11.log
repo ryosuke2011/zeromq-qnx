@@ -1,0 +1,4 @@
+=== probe_send_unblock (QNX 8.0 guest, 2026-12-11) ===
+CASE ConnectDetach: blocked_before=1 unblock_rc=0 send_done=1 send_rc=-1 errno=9 (Bad file descriptor) waited_ms=50
+CASE ChannelDestroy: blocked_before=1 unblock_rc=0 send_done=1 send_rc=-1 errno=3 (No such process) waited_ms=50
+CASE pthread_kill-SIGUSR1: blocked_before=1 unblock_rc=0 send_done=1 send_rc=-1 errno=4 (Interrupted function call) waited_ms=50

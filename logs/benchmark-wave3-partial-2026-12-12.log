@@ -1,0 +1,52 @@
+
+=== D5 BENCHMARK RUN ===
+Fri Dec 11 18:55:13 UTC 2026
+QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+--- LAT inproc:// size=64 count=10000 rc=0
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 574.773 [us]
+--- LAT inproc:// size=1024 count=10000 rc=0
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 594.502 [us]
+--- LAT tcp://127.0.0.1:5561 size=64 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 2592.168 [us]
+--- LAT tcp://127.0.0.1:5562 size=1024 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 3570.899 [us]
+--- LAT qnx://blat64 size=64 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 2719.375 [us]
+--- LAT qnx://blat1k size=1024 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 3822.152 [us]
+--- THR inproc:// size=64 count=100000 rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 72989 [msg/s]
+mean throughput: 37.370 [Mb/s]
+--- THR inproc:// size=1024 count=100000 rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 72187 [msg/s]
+mean throughput: 591.356 [Mb/s]
+--- THR tcp://127.0.0.1:5571 size=64 count=100000
+remote_thr rc=0

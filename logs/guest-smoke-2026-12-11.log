@@ -1,0 +1,23 @@
+# Guest smoke test — libzmq 4.3.5 on QNX 8.0.0 (QEMU x86_64)
+# Date: 2026-12-11 10:5x JST   Guest: QNX qnxbear 8.0.0 x86pc x86_64
+# Binaries: build-x86_64/bin perf tools, LD_LIBRARY_PATH=/data/zmq
+
+./inproc_lat 64 10000
+  message size: 64 [B]
+  roundtrip count: 10000
+  average latency: 717.832 [us]
+
+./local_lat tcp://127.0.0.1:5555 64 10000  +  ./remote_lat (pair completed)
+  message size: 64 [B]
+  roundtrip count: 10000
+  average latency: 3062.216 [us]
+
+./inproc_thr 64 100000
+  message size: 64 [B]
+  message count: 100000
+  mean throughput: 95924 [msg/s]
+  mean throughput: 49.113 [Mb/s]
+
+# Absolute numbers carry QEMU emulation overhead on a shared host;
+# they prove function, and later qnx:// comparisons are measured
+# under identical guest conditions.

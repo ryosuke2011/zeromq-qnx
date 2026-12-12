@@ -1,0 +1,128 @@
+CMake Warning (dev) at CMakeLists.txt:2 (project):
+  cmake_minimum_required() should be called prior to this top-level project()
+  call.  Please see the cmake-commands(7) manual for usage documentation of
+  both commands.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- using QNX_HOST /home/hatch/qnx800/host/linux/x86_64
+-- using QNX_TARGET /home/hatch/qnx800/target/qnx
+-- using QNX_HOST /home/hatch/qnx800/host/linux/x86_64
+-- using QNX_TARGET /home/hatch/qnx800/target/qnx
+-- The C compiler identification is QCC 12.2.0
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/hatch/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/hatch/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Deprecation Warning at CMakeLists.txt:7 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Detected ZMQ Version - 4.3.5
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Performing Test COMPILER_SUPPORTS_C11
+-- Performing Test COMPILER_SUPPORTS_C11 - Success
+-- Performing Test CXX_HAS_TAUT_WARNING
+-- Performing Test CXX_HAS_TAUT_WARNING - Success
+-- Performing Test CC_HAS_TAUT_WARNING
+-- Performing Test CC_HAS_TAUT_WARNING - Success
+-- Not building draft classes and methods
+-- Using builtin sha1
+-- Checking for module 'libbsd'
+--   Package 'libbsd', required by 'virtual:world', not found
+-- Looking for strlcpy
+-- Looking for strlcpy - found
+-- CURVE security is disabled
+-- Looking for kqueue
+-- Looking for kqueue - not found
+-- Looking for epoll_create
+-- Looking for epoll_create - not found
+-- Looking for include file sys/devpoll.h
+-- Looking for include file sys/devpoll.h - not found
+-- Looking for pollset_create
+-- Looking for pollset_create - not found
+-- Looking for poll
+-- Looking for poll - found
+-- Using polling method in I/O threads: poll
+-- Using polling method in zmq_poll(er)_* API: poll
+-- Looking for pselect
+-- Looking for pselect - found
+-- Using 64 bytes alignment for lock-free data structures
+-- Looking for posix_memalign
+-- Looking for posix_memalign - found
+-- Looking for include file windows.h
+-- Looking for include file windows.h - not found
+-- Looking for include file condition_variable
+-- Looking for include file condition_variable - found
+-- Using condition_variable_t implementation: stl11
+-- Looking for include file ifaddrs.h
+-- Looking for include file ifaddrs.h - found
+-- Looking for include file sys/uio.h
+-- Looking for include file sys/uio.h - found
+-- Looking for include file sys/eventfd.h
+-- Looking for include file sys/eventfd.h - not found
+-- Looking for if_nametoindex
+-- Looking for if_nametoindex - not found
+-- Looking for SO_PEERCRED
+-- Looking for SO_PEERCRED - not found
+-- Looking for LOCAL_PEERCRED
+-- Looking for LOCAL_PEERCRED - not found
+-- Looking for SO_BUSY_POLL
+-- Looking for SO_BUSY_POLL - not found
+-- Looking for clock_gettime
+-- Looking for clock_gettime - not found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for gethrtime
+-- Looking for gethrtime - not found
+-- Looking for mkdtemp
+-- Looking for mkdtemp - found
+-- Looking for accept4
+-- Looking for accept4 - not found
+-- Looking for strnlen
+-- Looking for strnlen - found
+-- Performing Test HAVE_FLAG_-Wall
+-- Performing Test HAVE_FLAG_-Wall - Failed
+-- Performing Test HAVE_FLAG_-Wextra
+-- Performing Test HAVE_FLAG_-Wextra - Failed
+-- Performing Test HAVE_FLAG_-Wno-long-long
+-- Performing Test HAVE_FLAG_-Wno-long-long - Failed
+-- Performing Test HAVE_FLAG_-Wno-uninitialized
+-- Performing Test HAVE_FLAG_-Wno-uninitialized - Failed
+-- Performing Test HAVE_FLAG_-pedantic
+-- Performing Test HAVE_FLAG_-pedantic - Failed
+-- Checking whether atomic operations can be used
+-- Performing Test HAVE_ATOMIC_H
+-- Performing Test HAVE_ATOMIC_H - Failed
+-- Checking whether noexcept is supported
+-- Performing Test ZMQ_HAVE_NOEXCEPT
+-- Performing Test ZMQ_HAVE_NOEXCEPT - Success
+-- Checking pthread_setname signature
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_1
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_1 - Failed
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_2
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_2 - Failed
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_3
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_3 - Failed
+-- Performing Test ZMQ_HAVE_PTHREAD_SET_NAME
+-- Performing Test ZMQ_HAVE_PTHREAD_SET_NAME - Failed
+-- Checking pthread_setaffinity signature
+-- Performing Test ZMQ_HAVE_PTHREAD_SET_AFFINITY
+-- Performing Test ZMQ_HAVE_PTHREAD_SET_AFFINITY - Failed
+-- Could NOT find AsciiDoc (missing: ASCIIDOC_EXECUTABLE) 
+-- Configuring done (6.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/hatch/workspace/hackathon-relate/qnx-zeromq/src/libzmq/build-x86_64

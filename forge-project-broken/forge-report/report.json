@@ -1,0 +1,192 @@
+{
+  "project": "zmq-forge-broken",
+  "started": "2026-12-11T20:46:15+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 0.11,
+      "log_tail": [
+        "rm -rf build",
+        "mkdir -p build",
+        "cp ../guest/stage/test_pair_inproc ../guest/stage/test_reqrep_inproc ../guest/stage/test_inproc_connect ../guest/stage/test_pair_tcp ../guest/stage/test_reqrep_tcp ../guest/stage/test_stream ../guest/stage/test_pair_ipc ../guest/stage/test_reqrep_ipc ../guest/stage/test_hwm ../guest/stage/test_ctx_options ../guest/stage/test_term_endpoint ../guest/stage/test_proxy ../guest/stage/libzmq.so.5.2.5 ../guest/stage/libzmq.so.5 build/",
+        "chmod +x build/test_pair_inproc build/test_reqrep_inproc build/test_inproc_connect build/test_pair_tcp build/test_reqrep_tcp build/test_stream build/test_pair_ipc build/test_reqrep_ipc build/test_hwm build/test_ctx_options build/test_term_endpoint build/test_proxy",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-zeromq/forge-project-broken'"
+      ],
+      "artifacts": [
+        {
+          "file": "build/libzmq.so.5",
+          "size": 1164144,
+          "sha256": "a294219050a2234ee3f2fb6a28817e36c167f021abd9aea25f895c94fd2c0a1d"
+        },
+        {
+          "file": "build/libzmq.so.5.2.5",
+          "size": 1164144,
+          "sha256": "a294219050a2234ee3f2fb6a28817e36c167f021abd9aea25f895c94fd2c0a1d"
+        },
+        {
+          "file": "build/test_ctx_options",
+          "size": 54592,
+          "sha256": "9e49dbdfb0034e44d9b6dd1959a5fa5dac373c7cefb4be4bc6114aedd2d5a7f6"
+        },
+        {
+          "file": "build/test_hwm",
+          "size": 54960,
+          "sha256": "2ccfae15236b400130ac902f0ff905b8cfdaf5283f8781bc102c6ae54070a0da"
+        },
+        {
+          "file": "build/test_inproc_connect",
+          "size": 58976,
+          "sha256": "c424903fa0a91193e6e68550bbe8caa94f37fd0e02e8f3bbeb79f580fc690d7d"
+        },
+        {
+          "file": "build/test_pair_inproc",
+          "size": 50056,
+          "sha256": "bc4e9a7cba5fbe601e1ef303ca9795e1fd3b2c719695791b5852dc475124d36e"
+        },
+        {
+          "file": "build/test_pair_ipc",
+          "size": 58592,
+          "sha256": "9dec90046a7c5d83aff0345e7a40f716710c125bb222e01e8da942fce918494a"
+        },
+        {
+          "file": "build/test_pair_tcp",
+          "size": 50024,
+          "sha256": "aed2fab43255478b8da5282c9fed02800e7491304e0d836fc419ce381008a047"
+        },
+        {
+          "file": "build/test_proxy",
+          "size": 62760,
+          "sha256": "d218d3b5591066ab6f07fce6cf19a56abf0c3a32dfdab3db74675c4a0e573c67"
+        },
+        {
+          "file": "build/test_reqrep_inproc",
+          "size": 49920,
+          "sha256": "924756c28d54a34b867efc0b582738e229f58b62e0c48e7957a9741ec962bb72"
+        },
+        {
+          "file": "build/test_reqrep_ipc",
+          "size": 58192,
+          "sha256": "868a878d81180bfe3fcec71a84792961dc23b0ace6a6af1bb8fb1fee37370a0e"
+        },
+        {
+          "file": "build/test_reqrep_tcp",
+          "size": 54592,
+          "sha256": "74097a19b65b2c0aced15e4afa418433f755d279d8d93515a71e2c73dce9bc04"
+        },
+        {
+          "file": "build/test_stream",
+          "size": 58440,
+          "sha256": "6d9c5159e9834905f83267df3895497a90baa3cad6dd45f9d8fb8adb8f8d9dab"
+        },
+        {
+          "file": "build/test_term_endpoint",
+          "size": 54360,
+          "sha256": "db6720d1f28847cc60d2c01e58115669cb4bdff1248cb8039a8bfa468c18a235"
+        }
+      ]
+    },
+    "boot": {
+      "ok": true,
+      "reused": true,
+      "seconds": 0.0
+    },
+    "deploy": {
+      "ok": true,
+      "files": [
+        "build/libzmq.so.5",
+        "build/libzmq.so.5.2.5",
+        "build/test_ctx_options",
+        "build/test_hwm",
+        "build/test_inproc_connect",
+        "build/test_pair_inproc",
+        "build/test_pair_ipc",
+        "build/test_pair_tcp",
+        "build/test_proxy",
+        "build/test_reqrep_inproc",
+        "build/test_reqrep_ipc",
+        "build/test_reqrep_tcp",
+        "build/test_stream",
+        "build/test_term_endpoint",
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": false,
+      "seconds": 18.96,
+      "results": [
+        {
+          "name": "test_pair_inproc",
+          "result": "PASS"
+        },
+        {
+          "name": "test_reqrep_inproc",
+          "result": "PASS"
+        },
+        {
+          "name": "test_inproc_connect",
+          "result": "PASS"
+        },
+        {
+          "name": "test_pair_tcp",
+          "result": "PASS"
+        },
+        {
+          "name": "test_reqrep_tcp",
+          "result": "PASS"
+        },
+        {
+          "name": "test_stream",
+          "result": "PASS"
+        },
+        {
+          "name": "test_pair_ipc",
+          "result": "PASS"
+        },
+        {
+          "name": "test_reqrep_ipc",
+          "result": "PASS"
+        },
+        {
+          "name": "test_hwm",
+          "result": "PASS"
+        },
+        {
+          "name": "test_ctx_options",
+          "result": "PASS"
+        },
+        {
+          "name": "test_term_endpoint",
+          "result": "PASS"
+        },
+        {
+          "name": "test_proxy",
+          "result": "PASS"
+        },
+        {
+          "name": "test_stream_broken",
+          "result": "FAIL"
+        }
+      ],
+      "transcript_tail": [
+        "FORGE-BEGIN-TEST",
+        "FORGE-RESULT: PASS test_pair_inproc",
+        "FORGE-RESULT: PASS test_reqrep_inproc",
+        "FORGE-RESULT: PASS test_inproc_connect",
+        "FORGE-RESULT: PASS test_pair_tcp",
+        "FORGE-RESULT: PASS test_reqrep_tcp",
+        "FORGE-RESULT: PASS test_stream",
+        "FORGE-RESULT: PASS test_pair_ipc",
+        "FORGE-RESULT: PASS test_reqrep_ipc",
+        "FORGE-RESULT: PASS test_hwm",
+        "FORGE-RESULT: PASS test_ctx_options",
+        "FORGE-RESULT: PASS test_term_endpoint",
+        "FORGE-RESULT: PASS test_proxy",
+        "FORGE-RESULT: FAIL test_stream_broken rc=1",
+        "FORGE-END-TEST rc=0"
+      ]
+    }
+  },
+  "verdict": "FAIL",
+  "note": "see stages"
+}

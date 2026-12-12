@@ -1,0 +1,100 @@
+# D5 benchmark run - libzmq 4.3.5 + qnx:// transport on QNX 8.0.0 (QEMU x86_64)
+# Date: 2026-12-11 (guest clock)   Host: shared cell, QEMU TCG emulation
+# Binaries: build-tests-x86_64/bin perf tools + bench/bench_qnx_prio + bench/hog,
+#           LD_LIBRARY_PATH=/data/zmqbench, libzmq.so.5.2.5 = transport build
+# Harness: guest/stage/run_bench.sh, output collected in /data/zmqbench/bench_results.txt
+# All absolute values include QEMU emulation overhead on a shared host;
+# transports were measured back-to-back under identical guest conditions.
+
+=== D5 BENCHMARK RUN ===
+Fri Dec 11 04:09:38 UTC 2026
+QNX qnxbear 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+--- LAT inproc:// size=64 count=10000 rc=0
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 651.301 [us]
+--- LAT inproc:// size=1024 count=10000 rc=0
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 711.505 [us]
+--- LAT tcp://127.0.0.1:5561 size=64 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 2477.952 [us]
+--- LAT tcp://127.0.0.1:5562 size=1024 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 2530.093 [us]
+--- LAT qnx://blat64 size=64 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 64 [B]
+roundtrip count: 10000
+average latency: 2118.952 [us]
+--- LAT qnx://blat1k size=1024 count=10000
+remote_lat rc=0
+local_lat rc=0
+[remote_lat output]
+message size: 1024 [B]
+roundtrip count: 10000
+average latency: 2143.286 [us]
+--- THR inproc:// size=64 count=100000 rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 101881 [msg/s]
+mean throughput: 52.163 [Mb/s]
+--- THR inproc:// size=1024 count=100000 rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 93779 [msg/s]
+mean throughput: 768.238 [Mb/s]
+--- THR tcp://127.0.0.1:5571 size=64 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 35362 [msg/s]
+mean throughput: 18.106 [Mb/s]
+[remote_thr output]
+--- THR tcp://127.0.0.1:5572 size=1024 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 5184 [msg/s]
+mean throughput: 42.469 [Mb/s]
+[remote_thr output]
+--- THR qnx://bthr64 size=64 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 64 [B]
+message count: 100000
+mean throughput: 2780 [msg/s]
+mean throughput: 1.424 [Mb/s]
+[remote_thr output]
+--- THR qnx://bthr1k size=1024 count=100000
+remote_thr rc=0
+local_thr rc=0
+message size: 1024 [B]
+message count: 100000
+mean throughput: 2886 [msg/s]
+mean throughput: 23.649 [Mb/s]
+[remote_thr output]
+=== PRIORITY DEMO (qnx:// PAIR, 64 B, 2000 roundtrips) ===
+--- PRIO baseline (no hogs, prio=-1)
+prio-demo count=2000 prio=-1 min=2734 avg=4283 p50=3283 p99=21552 max=57361 [us]
+req rc=0
+--- PRIO hogs (2 CPU hogs running, prio=-1)
+prio-demo count=2000 prio=-1 min=38951 avg=72062 p50=75060 p99=123483 max=169668 [us]
+req rc=0
+--- PRIO hogs (2 CPU hogs running, prio=30)
+prio-demo count=2000 prio=30 min=40459 avg=71412 p50=75017 p99=113971 max=165635 [us]
+req rc=0
+=== BENCH DONE ===
