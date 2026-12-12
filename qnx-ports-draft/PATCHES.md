@@ -1,6 +1,8 @@
-# Patch set — ZeroMQ QNX port (GENERATED, PR not submitted)
+# Patch set — ZeroMQ QNX port (GENERATED, submitted)
 
-**Status: generated and verified, not submitted.** The three
+**Status: generated, verified, and submitted 2026-12-12 as
+https://github.com/qnx-ports/build-files/pull/377
+(`ports/zeromq/patches/` in that PR).** The three
 patches below were produced from the working tree (`src/libzmq`)
 diff against the pristine libzmq **v4.3.5** tag, regenerated on
 2026-12-12 for the brush-up wave (wave-2 batching, wave-3

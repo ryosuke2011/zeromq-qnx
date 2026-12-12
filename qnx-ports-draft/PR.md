@@ -1,4 +1,4 @@
-# Draft PR text — qnx-ports/build-files (NOT submitted)
+# PR text — qnx-ports/build-files (submitted)
 
 **Title**: Add ZeroMQ (libzmq 4.3.5) port with native QNX `qnx://` transport
 
@@ -102,12 +102,15 @@ repository (RESULTS.md / logs/).
 
 ## Checklist
 
-- [ ] Port builds for x86_64 and aarch64le under SDP 8.0
-- [ ] Patch set regenerated from the working tree and split
-      per repo conventions (see PATCHES.md inventory)
-- [ ] Layout reconciled with current build-files conventions
+- [x] Port builds for x86_64 and aarch64le under SDP 8.0
+- [x] Patch set regenerated from the working tree and
+      verified against a pristine v4.3.5 checkout (all 21
+      covered files byte-identical; see PATCHES.md inventory)
 
 ---
 
-*Draft prepared 2026-12-11 for the QNX Global Hackathon
-(Open-Source Contribution & Ports). Not yet submitted.*
+*Prepared 2026-12-11 for the QNX Global Hackathon
+(Open-Source Contribution & Ports). Submitted 2026-12-12 as
+https://github.com/qnx-ports/build-files/pull/377 (branch
+`zeromq-port` in the ryosuke2011/build-files fork, adding
+`ports/zeromq/` — README.md, Makefile, patches/).*

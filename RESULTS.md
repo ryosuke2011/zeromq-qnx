@@ -370,5 +370,6 @@ files byte-identical; `qnx-ports-draft/PATCHES.md`).
 - D6 one-command `build-qnx.sh` — not yet written
 - D8 CODELAB.md — written 2026-12-12 (from the recorded logs;
   not a re-execution)
-- qnx-ports PR — draft only, not submitted (see
+- qnx-ports PR — submitted 2026-12-12:
+  https://github.com/qnx-ports/build-files/pull/377 (see
   `qnx-ports-draft/`)
