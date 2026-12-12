@@ -11,6 +11,35 @@ QNX message, peer death is detected by a kernel pulse (no heartbeat
 timeouts), and `MsgSend` priority inheritance — intrinsic to Neutrino
 IPC, absent from TCP loopback — comes along for free.
 
+## Headline result
+
+Measured in the QNX 8.0 guest (QEMU x86_64), from raw logs
+committed under [logs/](logs/):
+
+- **Upstream test suite: 89 PASS / 4 SKIP / 1 FAIL** across all
+  94 `test_*` binaries (2026-12-13). The 4 SKIPs are the
+  fuzzers; the one FAIL is named, not hidden: `test_zmq_poll_fd`
+  (UDP `sendto` to 0.0.0.0 is rejected by the QNX io-pkt stack;
+  no library-side remedy — RESULTS.md §6 wave 5).
+- **`qnx://` transport suite: ALL PASS, 5 cases** — PAIR +
+  3-part multipart integrity, REQ/REP, ROUTER/DEALER routing
+  ids, peer `kill -9` → `ZMQ_EVENT_DISCONNECTED`, PUB/SUB
+  topic filtering.
+- **Throughput** (wave 3, same guest session): `qnx://`
+  **12,145 msg/s at 64 B** (0.46x TCP loopback) and
+  **9,959 msg/s at 1 KiB (2.26x TCP loopback)**. Latency
+  (wave 1): `qnx://` 2,119 µs vs TCP 2,478 µs round trip at
+  64 B — ~15 % ahead. Full tables, including where `qnx://`
+  loses: RESULTS.md §6.
+- **Upstreamed**: the port is submitted as
+  [qnx-ports/build-files#377](https://github.com/qnx-ports/build-files/pull/377);
+  the wave-5 patch set (22 files) re-verifies byte-identical
+  against a pristine libzmq v4.3.5 checkout
+  ([qnx-ports-draft/PATCHES.md](qnx-ports-draft/PATCHES.md)).
+- **Independently re-verified**: QNX Forge's run against this
+  build reports **12/12 PASS**
+  ([forge-project/forge-report/](forge-project/forge-report/)).
+
 **Category**: Open-Source Contribution & Ports (QNX Global Hackathon)
 **Design**: [DESIGN.md](DESIGN.md) · **Execution log**:
 [PROGRESS.md](PROGRESS.md) · **Measured results**:
@@ -70,6 +99,30 @@ IPC, absent from TCP loopback — comes along for free.
   95,924 msg/s (64 B messages; QEMU emulation overhead included —
   see RESULTS.md for the full table and caveats).
 
+## Evidence of QNX use
+
+Every QNX mechanism this project relies on, and the source
+file that uses it (all under `src/libzmq/src/`):
+
+| QNX mechanism / API | Where |
+|---|---|
+| `ChannelCreate (_NTO_CHF_DISCONNECT)` — channels created with disconnect notification | `qnx_listener.cpp`, `qnx_connecter.cpp` |
+| `_PULSE_CODE_DISCONNECT` — kernel pulse on peer death, handled in the engine reader loop (no heartbeat timeouts) | `qnx_engine.cpp` |
+| `MsgSendv` — synchronous rendezvous send of DATA/BATCH messages (one ZMQ frame = one QNX message) | `qnx_engine.cpp` |
+| `MsgReceive` / `MsgReply` / `MsgError` — receive loop and rendezvous completion | `qnx_engine.cpp`, `qnx_listener.cpp` |
+| `name_attach` — endpoint published in the global name namespace (`/dev/name/local/<name>`) | `qnx_listener.cpp` |
+| `name_open` / `name_close` — client-side endpoint lookup | `qnx_connecter.cpp` |
+| `ConnectAttach` / `ConnectDetach` — connection ids to the peer channel | `qnx_engine.cpp`, `qnx_listener.cpp`, `qnx_connecter.cpp` |
+| Priority inheritance — intrinsic to the `MsgSend` rendezvous: a blocked sender lends its priority to the receiving thread (no separate API; absent from TCP loopback) | `qnx_engine.cpp` (send path) |
+| `pthread_setschedprio` — reader/sender thread priority pinned by the `ZMQ_QNX_PRIORITY` socket option (id 125) | `qnx_engine.cpp`; option stored in `options.cpp` / `options.hpp` |
+| Wire format (12-byte header, DATA/BATCH message types, HELLO/READY handshake) | `qnx_transport.hpp` |
+| `qnx://` protocol dispatch and address resolution inside `socket_base` | `socket_base.cpp`, `qnx_address.cpp` |
+| `realpath()` canonicalisation in `resolve_ipc_addr` — the wave-5 fix for the IPC unbind ENOENT (QNX `getsockname` returns the canonicalised path) | `socket_base.cpp` |
+
+Guest evidence for each mechanism is in the test logs under
+[logs/](logs/) — the peer-death case, for example, is case 4
+of `tests/test_qnx_transport.cpp`.
+
 ## Using the transport
 
 ```c
@@ -100,6 +153,31 @@ plus `CMAKE_AR=ntoaarch64-ar` / `CMAKE_RANLIB=ntoaarch64-ranlib`
 overrides (the upstream toolchain derives `ntoaarch64le-ar`, which
 SDP 8.0 does not ship). Build logs for both architectures are in
 `logs/`.
+
+## How AI was used
+
+The split of responsibilities, stated plainly:
+
+- **Human**: set the objective (a native transport, not
+  another TCP wrapper) and the acceptance bar — the full
+  upstream suite run in the guest, and every failure
+  published with its diagnosis rather than edited out.
+  Gave the explicit go/no-go approvals recorded in
+  [PROGRESS.md](PROGRESS.md) (including before builds and
+  guest runs), set the priorities between waves, and owns
+  the submission decisions.
+- **AI (Claude, Anthropic)**: wrote the port configuration,
+  the `qnx://` transport, the transport test suite, the
+  benchmarks and this documentation under that direction;
+  executed the builds and the guest test sessions; and kept
+  the execution log ([PROGRESS.md](PROGRESS.md)) and the
+  results record ([RESULTS.md](RESULTS.md)).
+
+Every number in this README and in RESULTS.md was executed
+and measured on the QNX 8.0 target (QEMU guest); the raw
+logs are in [logs/](logs/). Nothing is estimated, and the
+failures that remain are listed by name in the Headline
+result above.
 
 ## Honest limits
 
