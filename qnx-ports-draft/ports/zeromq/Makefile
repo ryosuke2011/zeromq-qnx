@@ -1,34 +1,35 @@
-# DRAFT — qnx-ports/build-files port for ZeroMQ (libzmq 4.3.5)
+# Build file for the ZeroMQ (libzmq 4.3.5) port to QNX 8.0.
 #
-# Prepared 2026-12-11 from the working port in qnx-zeromq/.
-# NOT submitted. Before opening the PR, reconcile this layout
-# with the current build-files repo conventions (common.mk
-# include path, port directory naming, install staging) and
-# regenerate the patch set from the working tree (see
-# ../../PATCHES.md).
+# The port consists of:
+#   * the patch set in patches/ (the qnx:// transport, its
+#     libzmq integration points, and the CMake/test wiring),
+#     applied to a pristine libzmq v4.3.5 tree, and
+#   * this Makefile, which drives the standalone CMake build
+#     verified under SDP 8.0. The library builds with
+#     upstream's build_qnx/qnx.nto.toolchain.cmake; upstream's
+#     own build_qnx wrapper predates SDP 8.0 practice, so the
+#     port drives CMake directly.
 #
-# Mirrors the recursive-Makefile style used by other ports in
-# qnx-ports/build-files (cf. the BearSSL port, PR #371).
+# Usage:
+#   source <SDP>/qnxsdp-env.sh
+#   make CPU=x86_64          # or CPU=aarch64le
+#   make CPU=x86_64 install
 
-include ../../common.mk
+PORT_NAME    = zeromq
+PORT_VERSION = 4.3.5
+PORT_URL     = https://github.com/zeromq/libzmq/releases/download/v$(PORT_VERSION)/zeromq-$(PORT_VERSION).tar.gz
+PORT_LICENSE = MPL-2.0
 
-PORT_NAME        = zeromq
-PORT_VERSION     = 4.3.5
-PORT_URL         = https://github.com/zeromq/libzmq/releases/download/v$(PORT_VERSION)/zeromq-$(PORT_VERSION).tar.gz
-PORT_LICENSE     = MPL-2.0
-
-# libzmq ships an upstream QNX build-system wrapper in build_qnx/;
-# this port drives the standalone CMake build that was verified
-# against SDP 8.0 (see zeromq.mk), because the upstream wrapper
-# predates SDP 8.0 practice.
-CMAKE_TOOLCHAIN  = $(PORT_DIR)/build_qnx/qnx.nto.toolchain.cmake
+CPU          ?= x86_64
+PORT_DIR     ?= $(CURDIR)/zeromq-$(PORT_VERSION)
+INSTALL_ROOT ?= $(QNX_TARGET)
 
 # Options verified on QNX 8.0.0 (SDP 8.0):
 #   WITH_LIBSODIUM=OFF  libsodium is not ported yet (no CURVE)
 #   ENABLE_WS=OFF       WebSocket transport builds but is not
 #                       guest-tested
 #   ENABLE_DRAFTS=OFF   release configuration
-CMAKE_ARGS = -DCMAKE_TOOLCHAIN_FILE=$(CMAKE_TOOLCHAIN) \
+CMAKE_ARGS = -DCMAKE_TOOLCHAIN_FILE=$(PORT_DIR)/build_qnx/qnx.nto.toolchain.cmake \
              -DCMAKE_SYSTEM_PROCESSOR=$(CPU) \
              -DCMAKE_BUILD_TYPE=Release \
              -DWITH_LIBSODIUM=OFF \
@@ -41,10 +42,18 @@ ifeq ($(CPU),aarch64le)
 CMAKE_ARGS += -DCMAKE_AR=ntoaarch64-ar -DCMAKE_RANLIB=ntoaarch64-ranlib
 endif
 
+.PHONY: all build install clean clone patch
+
 all: build
 
-build: clone patch
-	cd $(PORT_DIR)/build-$(CPU) && \
+clone:
+	test -d $(PORT_DIR) || curl -L $(PORT_URL) | tar xz
+
+patch: clone
+	cd $(PORT_DIR) && for p in $(CURDIR)/patches/*.patch; do patch -p1 < $$p; done
+
+build: patch
+	cd $(PORT_DIR) && mkdir -p build-$(CPU) && cd build-$(CPU) && \
 	cmake .. $(CMAKE_ARGS) && $(MAKE) -j
 
 install: build

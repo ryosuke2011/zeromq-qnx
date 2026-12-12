@@ -55,13 +55,21 @@ fixes both halves.
 
 ## Testing (QNX 8.0.0, QEMU x86_64 guest)
 
-- Upstream test suite subset run **in the guest**:
-  **27/27 PASS** (inproc 4/4, tcp 6/6, ipc 4/4, common 13/13;
-  108 test binaries built)
-- New `tests/test_qnx_transport.cpp`: **ALL PASS** —
+- Upstream test suite run **in the guest**: the
+  inproc/tcp/ipc/common subset passes **27/27** (inproc 4/4,
+  tcp 6/6, ipc 4/4, common 13/13); the full-width run of all
+  94 `test_*` binaries gives **88 PASS, 4 SKIP, 2 FAIL** —
+  the skips are the fuzzer tests (rc=77, no fuzz corpus in
+  this build) and both failures are guest-environment issues
+  in transports this port does not touch
+  (`test_reconnect_ivl`'s IPC subtest fails at `zmq_unbind`
+  with ENOENT; `test_zmq_poll_fd` gets EACCES on a UDP
+  `sendto`). `test_system` passes once the shell fd limit is
+  raised (`ulimit -n 4096`).
+- New `tests/test_qnx_transport.cpp`: **5/5 ALL PASS** —
   PAIR ping-pong + 3-part multipart, REQ/REP round trips,
   ROUTER/DEALER routing-id, peer `kill -9` →
-  `ZMQ_EVENT_DISCONNECTED`
+  `ZMQ_EVENT_DISCONNECTED`, PUB/SUB topic filtering
 - aarch64le: cross-build succeeds (ELF verified).
   **Execution not verified** — the free SDP cannot build an
   aarch64 guest image (no aarch64 startup).
@@ -79,13 +87,17 @@ repository (RESULTS.md / logs/).
   `logs/`; QEMU guest — all absolute values include QEMU
   TCG emulation overhead, so only the transport-to-transport
   comparison under identical conditions is meaningful).
-  With the wave-2 pipelined output path: throughput
-  13,161 msg/s at 64 B — still behind TCP loopback
-  (33,592 msg/s) — and 11,500 msg/s at 1 KiB, ahead of TCP
-  (5,105 msg/s); latency at 64 B beats TCP (2,385 µs vs
-  2,573 µs average round trip). The `ZMQ_QNX_PRIORITY`
-  option showed **no material effect** in the
-  priority-under-load demo as measured.
+  Wave-3 session (same-session figures): throughput
+  12,145 msg/s at 64 B — still behind TCP loopback
+  (26,493 msg/s) — and 9,959 msg/s at 1 KiB, ahead of TCP
+  (4,404 msg/s); latency at 64 B is slightly behind TCP
+  (2,719 µs vs 2,592 µs average round trip). The wave-3
+  scatter/gather batch send was **neutral** — no measured
+  improvement or regression; it is kept because it removes
+  a marshalling copy and an allocation, not because it is
+  faster. The `ZMQ_QNX_PRIORITY` option showed **no
+  protective effect** in the priority-under-load demo
+  (wave 3 measured it worse than no priority under load).
 - Validation is QEMU x86_64 guest only
 
 ## Checklist
