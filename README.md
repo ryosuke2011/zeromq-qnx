@@ -16,7 +16,7 @@ IPC, absent from TCP loopback — comes along for free.
 [PROGRESS.md](PROGRESS.md) · **Measured results**:
 [RESULTS.md](RESULTS.md) · raw logs in [logs/](logs/)
 
-## Status (2026-12-11, as measured)
+## Status (2026-12-12, as measured)
 
 | # | Deliverable | State |
 |---|---|---|
@@ -26,7 +26,7 @@ IPC, absent from TCP loopback — comes along for free.
 | D4 | Upstream tests in guest + new `tests/test_qnx_transport.cpp` | ✅ full 94-binary run: 88 PASS / 4 SKIP / 2 environmental FAIL (2026-12-12); transport suite ALL PASS, 5 cases incl. PUB/SUB |
 | D5 | Benchmarks: `qnx://` vs `tcp://127.0.0.1` vs `inproc://` | ✅ measured 2026-12-11 — `qnx://` latency beats TCP loopback ~15 %; throughput lower (rendezvous design, see RESULTS.md §6) |
 | D6 | One-command `build-qnx.sh` reproducibility script | ⏳ not yet written (all steps recorded in PROGRESS.md, currently run manually) |
-| D7 | qnx-ports/build-files port + PR | 📝 draft prepared in [qnx-ports-draft/](qnx-ports-draft/) — **PR not submitted** |
+| D7 | qnx-ports/build-files port + PR | ✅ submitted 2026-12-12 — [qnx-ports/build-files#377](https://github.com/qnx-ports/build-files/pull/377) (port files in [qnx-ports-draft/](qnx-ports-draft/)) |
 | D8 | CODELAB.md reproduction walkthrough | ✅ written 2026-12-12 ([CODELAB.md](CODELAB.md), assembled from the recorded logs and cross-checked against the artifacts on disk; not re-executed end-to-end in the assembly pass) |
 
 ## What the guest runs prove (QNX 8.0, QEMU x86_64)
@@ -104,13 +104,23 @@ SDP 8.0 does not ship). Build logs for both architectures are in
 - **No CURVE**: libsodium is not ported; the build documents
   `WITH_LIBSODIUM=OFF`. WebSocket transport builds but is not
   guest-tested.
-- **Throughput trade-off (measured)**: `qnx://` wins latency
-  against TCP loopback (~15 %) but streams at ~2.8k msg/s —
-  the synchronous `MsgSendv` rendezvous sends one frame per
-  round trip. And in the priority-under-load demo,
-  `ZMQ_QNX_PRIORITY` alone showed no material effect while
-  the application threads themselves were starved. Full
-  numbers and analysis: RESULTS.md §6.
+- **Throughput trade-off (measured, wave 3, 2026-12-12)**:
+  after the wave-2 pipelined output path and the wave-3
+  scatter/gather batch send (measured neutral — kept
+  because it removes a copy and an allocation, not because
+  it is faster), `qnx://` streams at **12,145 msg/s at 64 B**
+  (0.46x TCP loopback's 26,493 msg/s in the same session)
+  and **9,959 msg/s at 1 KiB (2.26x TCP's 4,404 msg/s)**.
+  Latency: wave 1 measured `qnx://` ~15 % ahead of TCP at
+  both sizes; in the busier wave-3 session it read
+  2,719 us vs 2,592 us at 64 B and 3,822 us vs 3,571 us
+  at 1 KiB. The remaining gap is per-batch rendezvous
+  scheduling plus reply-after-copy on the reader side.
+  And in the priority-under-load demo, `ZMQ_QNX_PRIORITY`
+  alone showed no material effect while the application
+  threads themselves were starved (wave 3 measured it
+  worse than no priority under load). Full numbers and
+  analysis: RESULTS.md §6.
 - `qnx://` peers are both this build of libzmq; no ZMTP wire
   compatibility is claimed (same stance as upstream's UDP engine).
 - PUB/SUB over `qnx://` is guest-tested (transport suite
