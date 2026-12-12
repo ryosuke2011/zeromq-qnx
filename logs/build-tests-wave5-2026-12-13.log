@@ -1,0 +1,435 @@
+[  1%] Built target unity
+[  2%] Building CXX object CMakeFiles/objects.dir/src/ctx.cpp.o
+[  2%] Building CXX object CMakeFiles/objects.dir/src/client.cpp.o
+[  3%] Building CXX object CMakeFiles/objects.dir/src/channel.cpp.o
+[  3%] Building CXX object CMakeFiles/objects.dir/src/curve_mechanism_base.cpp.o
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[  3%] Building CXX object CMakeFiles/objects.dir/src/dealer.cpp.o
+cc: warning - lang-c++ is deprecated
+[  3%] Building CXX object CMakeFiles/objects.dir/src/dgram.cpp.o
+cc: warning - lang-c++ is deprecated
+[  3%] Building CXX object CMakeFiles/objects.dir/src/ipc_connecter.cpp.o
+cc: warning - lang-c++ is deprecated
+[  4%] Building CXX object CMakeFiles/objects.dir/src/ipc_listener.cpp.o
+cc: warning - lang-c++ is deprecated
+[  4%] Building CXX object CMakeFiles/objects.dir/src/mechanism.cpp.o
+cc: warning - lang-c++ is deprecated
+[  4%] Building CXX object CMakeFiles/objects.dir/src/mechanism_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[  4%] Building CXX object CMakeFiles/objects.dir/src/object.cpp.o
+cc: warning - lang-c++ is deprecated
+[  5%] Building CXX object CMakeFiles/objects.dir/src/null_mechanism.cpp.o
+cc: warning - lang-c++ is deprecated
+[  5%] Building CXX object CMakeFiles/objects.dir/src/pair.cpp.o
+cc: warning - lang-c++ is deprecated
+[  5%] Building CXX object CMakeFiles/objects.dir/src/peer.cpp.o
+cc: warning - lang-c++ is deprecated
+[  5%] Building CXX object CMakeFiles/objects.dir/src/plain_client.cpp.o
+cc: warning - lang-c++ is deprecated
+[  6%] Building CXX object CMakeFiles/objects.dir/src/proxy.cpp.o
+cc: warning - lang-c++ is deprecated
+[  6%] Building CXX object CMakeFiles/objects.dir/src/plain_server.cpp.o
+cc: warning - lang-c++ is deprecated
+[  6%] Building CXX object CMakeFiles/objects.dir/src/pub.cpp.o
+cc: warning - lang-c++ is deprecated
+[  6%] Building CXX object CMakeFiles/objects.dir/src/pull.cpp.o
+cc: warning - lang-c++ is deprecated
+[  6%] Building CXX object CMakeFiles/objects.dir/src/push.cpp.o
+cc: warning - lang-c++ is deprecated
+[  7%] Building CXX object CMakeFiles/objects.dir/src/raw_engine.cpp.o
+cc: warning - lang-c++ is deprecated
+[  7%] Building CXX object CMakeFiles/objects.dir/src/reaper.cpp.o
+cc: warning - lang-c++ is deprecated
+[  7%] Building CXX object CMakeFiles/objects.dir/src/rep.cpp.o
+cc: warning - lang-c++ is deprecated
+[  7%] Building CXX object CMakeFiles/objects.dir/src/req.cpp.o
+cc: warning - lang-c++ is deprecated
+[  8%] Building CXX object CMakeFiles/objects.dir/src/router.cpp.o
+cc: warning - lang-c++ is deprecated
+[  8%] Building CXX object CMakeFiles/objects.dir/src/server.cpp.o
+cc: warning - lang-c++ is deprecated
+[  9%] Building CXX object CMakeFiles/objects.dir/src/session_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[  9%] Building CXX object CMakeFiles/objects.dir/src/socket_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[  9%] Building CXX object CMakeFiles/objects.dir/src/socks_connecter.cpp.o
+cc: warning - lang-c++ is deprecated
+[  9%] Building CXX object CMakeFiles/objects.dir/src/stream.cpp.o
+cc: warning - lang-c++ is deprecated
+[  9%] Building CXX object CMakeFiles/objects.dir/src/stream_engine_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 10%] Building CXX object CMakeFiles/objects.dir/src/sub.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 11%] Building CXX object CMakeFiles/objects.dir/src/tcp_connecter.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 11%] Building CXX object CMakeFiles/objects.dir/src/tcp_listener.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 12%] Building CXX object CMakeFiles/objects.dir/src/xpub.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 12%] Building CXX object CMakeFiles/objects.dir/src/xsub.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 12%] Building CXX object CMakeFiles/objects.dir/src/zmq.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 12%] Building CXX object CMakeFiles/objects.dir/src/socket_poller.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 13%] Building CXX object CMakeFiles/objects.dir/src/radio.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 13%] Building CXX object CMakeFiles/objects.dir/src/dish.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 13%] Building CXX object CMakeFiles/objects.dir/src/udp_engine.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 14%] Building CXX object CMakeFiles/objects.dir/src/scatter.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 14%] Building CXX object CMakeFiles/objects.dir/src/gather.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 15%] Building CXX object CMakeFiles/objects.dir/src/zap_client.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 15%] Building CXX object CMakeFiles/objects.dir/src/zmtp_engine.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 15%] Building CXX object CMakeFiles/objects.dir/src/stream_connecter_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 16%] Building CXX object CMakeFiles/objects.dir/src/stream_listener_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 16%] Building CXX object CMakeFiles/objects.dir/src/qnx_engine.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 17%] Building CXX object CMakeFiles/objects.dir/src/qnx_listener.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 17%] Building CXX object CMakeFiles/objects.dir/src/qnx_connecter.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 32%] Built target objects
+[ 32%] Linking CXX shared library lib/libzmq.so
+[ 32%] Linking CXX static library lib/libzmq.a
+[ 32%] Built target libzmq-static
+[ 34%] Built target testutil-static
+[ 34%] Linking CXX executable bin/benchmark_radix_tree
+cc: warning - lang-c++ is deprecated
+[ 34%] Linking CXX executable ../bin/unittest_ypipe
+[ 34%] Linking CXX executable ../bin/unittest_poller
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 34%] Built target benchmark_radix_tree
+[ 34%] Built target libzmq
+[ 35%] Linking CXX executable ../bin/unittest_mtrie
+[ 35%] Linking CXX executable ../bin/unittest_ip_resolver
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 35%] Built target unittest_poller
+[ 36%] Built target unittest_ypipe
+[ 36%] Linking CXX executable ../bin/unittest_udp_address
+[ 37%] Linking CXX executable ../bin/unittest_radix_tree
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 37%] Built target unittest_mtrie
+[ 38%] Built target unittest_ip_resolver
+[ 38%] Linking CXX executable bin/local_lat
+[ 38%] Linking CXX executable ../bin/unittest_curve_encoding
+cc: warning - lang-c++ is deprecated
+[ 38%] Built target unittest_udp_address
+cc: warning - lang-c++ is deprecated
+[ 38%] Built target unittest_radix_tree
+[ 39%] Built target local_lat
+[ 38%] Linking CXX executable bin/remote_lat
+[ 40%] Linking CXX executable bin/local_thr
+cc: warning - lang-c++ is deprecated
+[ 41%] Linking CXX executable bin/remote_thr
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 41%] Built target remote_lat
+[ 41%] Built target local_thr
+[ 41%] Built target unittest_curve_encoding
+[ 41%] Built target remote_thr
+[ 41%] Linking CXX executable bin/inproc_lat
+cc: warning - lang-c++ is deprecated
+[ 41%] Linking CXX executable bin/inproc_thr
+cc: warning - lang-c++ is deprecated
+[ 42%] Built target testutil
+[ 43%] Linking CXX executable bin/proxy_thr
+[ 43%] Built target inproc_lat
+cc: warning - lang-c++ is deprecated
+[ 44%] Built target inproc_thr
+[ 44%] Linking CXX executable ../bin/test_ancillaries
+[ 44%] Linking CXX executable ../bin/test_system
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 44%] Built target proxy_thr
+[ 44%] Linking CXX executable ../bin/test_pair_inproc
+cc: warning - lang-c++ is deprecated
+[ 44%] Built target test_ancillaries
+[ 44%] Built target test_system
+[ 45%] Linking CXX executable ../bin/test_pair_tcp
+[ 45%] Built target test_pair_inproc
+cc: warning - lang-c++ is deprecated
+[ 45%] Linking CXX executable ../bin/test_reqrep_inproc
+cc: warning - lang-c++ is deprecated
+[ 46%] Linking CXX executable ../bin/test_reqrep_tcp
+[ 47%] Linking CXX executable ../bin/test_hwm
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 47%] Built target test_pair_tcp
+[ 47%] Built target test_reqrep_inproc
+[ 47%] Linking CXX executable ../bin/test_hwm_pubsub
+[ 47%] Built target test_reqrep_tcp
+[ 47%] Built target test_hwm
+cc: warning - lang-c++ is deprecated
+[ 47%] Linking CXX executable ../bin/test_reqrep_device
+cc: warning - lang-c++ is deprecated
+[ 47%] Linking CXX executable ../bin/test_sub_forward
+[ 47%] Linking CXX executable ../bin/test_invalid_rep
+cc: warning - lang-c++ is deprecated
+[ 47%] Built target test_hwm_pubsub
+[ 48%] Built target test_reqrep_device
+cc: warning - lang-c++ is deprecated
+[ 49%] Built target test_sub_forward
+[ 49%] Linking CXX executable ../bin/test_msg_ffn
+[ 49%] Linking CXX executable ../bin/test_msg_flags
+[ 50%] Built target test_invalid_rep
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 51%] Linking CXX executable ../bin/test_connect_resolve
+cc: warning - lang-c++ is deprecated
+[ 51%] Built target test_msg_ffn
+[ 51%] Linking CXX executable ../bin/test_immediate
+[ 52%] Built target test_msg_flags
+cc: warning - lang-c++ is deprecated
+[ 52%] Linking CXX executable ../bin/test_last_endpoint
+[ 52%] Built target test_connect_resolve
+[ 53%] Linking CXX executable ../bin/test_term_endpoint
+cc: warning - lang-c++ is deprecated
+[ 54%] Built target test_immediate
+cc: warning - lang-c++ is deprecated
+[ 55%] Linking CXX executable ../bin/test_router_mandatory
+[ 55%] Built target test_last_endpoint
+[ 55%] Built target test_term_endpoint
+[ 55%] Linking CXX executable ../bin/test_probe_router
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 55%] Linking CXX executable ../bin/test_stream
+[ 55%] Linking CXX executable ../bin/test_stream_empty
+cc: warning - lang-c++ is deprecated
+[ 55%] Built target test_router_mandatory
+cc: warning - lang-c++ is deprecated
+[ 55%] Built target test_probe_router
+[ 55%] Linking CXX executable ../bin/test_stream_disconnect
+[ 56%] Built target test_stream
+cc: warning - lang-c++ is deprecated
+[ 57%] Built target test_stream_empty
+[ 58%] Linking CXX executable ../bin/test_disconnect_inproc
+cc: warning - lang-c++ is deprecated
+[ 59%] Linking CXX executable ../bin/test_unbind_wildcard
+[ 59%] Built target test_stream_disconnect
+[ 60%] Linking CXX executable ../bin/test_ctx_options
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 60%] Built target test_disconnect_inproc
+[ 60%] Linking CXX executable ../bin/test_ctx_destroy
+[ 60%] Built target test_ctx_options
+cc: warning - lang-c++ is deprecated
+[ 60%] Built target test_unbind_wildcard
+[ 61%] Linking CXX executable ../bin/test_security_no_zap_handler
+[ 61%] Linking CXX executable ../bin/test_security_null
+cc: warning - lang-c++ is deprecated
+[ 62%] Linking CXX executable ../bin/test_security_plain
+cc: warning - lang-c++ is deprecated
+[ 63%] Built target test_ctx_destroy
+cc: warning - lang-c++ is deprecated
+[ 63%] Built target test_security_no_zap_handler
+[ 63%] Built target test_security_null
+[ 63%] Linking CXX executable ../bin/test_security_zap
+[ 63%] Built target test_security_plain
+cc: warning - lang-c++ is deprecated
+[ 64%] Linking CXX executable ../bin/test_iov
+[ 64%] Linking CXX executable ../bin/test_spec_req
+cc: warning - lang-c++ is deprecated
+[ 65%] Linking CXX executable ../bin/test_spec_rep
+cc: warning - lang-c++ is deprecated
+[ 65%] Built target test_security_zap
+cc: warning - lang-c++ is deprecated
+[ 65%] Built target test_iov
+[ 65%] Built target test_spec_req
+[ 66%] Linking CXX executable ../bin/test_spec_router
+[ 66%] Linking CXX executable ../bin/test_spec_dealer
+[ 66%] Built target test_spec_rep
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 66%] Linking CXX executable ../bin/test_spec_pushpull
+[ 67%] Linking CXX executable ../bin/test_req_correlate
+cc: warning - lang-c++ is deprecated
+[ 67%] Built target test_spec_router
+[ 67%] Built target test_spec_dealer
+cc: warning - lang-c++ is deprecated
+[ 67%] Linking CXX executable ../bin/test_req_relaxed
+[ 68%] Built target test_spec_pushpull
+[ 68%] Linking CXX executable ../bin/test_conflate
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 68%] Built target test_req_correlate
+[ 68%] Linking CXX executable ../bin/test_inproc_connect
+cc: warning - lang-c++ is deprecated
+[ 69%] Built target test_conflate
+[ 68%] Built target test_req_relaxed
+[ 70%] Linking CXX executable ../bin/test_issue_566
+cc: warning - lang-c++ is deprecated
+[ 70%] Built target test_inproc_connect
+[ 70%] Linking CXX executable ../bin/test_timeo
+[ 70%] Linking CXX executable ../bin/test_shutdown_stress
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 70%] Linking CXX executable ../bin/test_many_sockets
+[ 70%] Built target test_issue_566
+cc: warning - lang-c++ is deprecated
+[ 70%] Built target test_timeo
+[ 70%] Built target test_shutdown_stress
+[ 70%] Linking CXX executable ../bin/test_diffserv
+cc: warning - lang-c++ is deprecated
+[ 71%] Built target test_many_sockets
+[ 71%] Linking CXX executable ../bin/test_connect_rid
+[ 72%] Linking CXX executable ../bin/test_xpub_nodrop
+cc: warning - lang-c++ is deprecated
+[ 73%] Linking CXX executable ../bin/test_pub_invert_matching
+cc: warning - lang-c++ is deprecated
+[ 73%] Built target test_diffserv
+cc: warning - lang-c++ is deprecated
+[ 73%] Linking CXX executable ../bin/test_setsockopt
+[ 73%] Built target test_xpub_nodrop
+[ 73%] Built target test_connect_rid
+[ 73%] Built target test_pub_invert_matching
+cc: warning - lang-c++ is deprecated
+[ 74%] Linking CXX executable ../bin/test_sockopt_hwm
+[ 74%] Linking CXX executable ../bin/test_heartbeats
+[ 75%] Linking CXX executable ../bin/test_atomics
+[ 75%] Built target test_setsockopt
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 75%] Linking CXX executable ../bin/test_bind_src_address
+[ 75%] Built target test_sockopt_hwm
+cc: warning - lang-c++ is deprecated
+[ 76%] Built target test_heartbeats
+[ 77%] Built target test_atomics
+[ 77%] Linking CXX executable ../bin/test_capabilities
+[ 78%] Linking CXX executable ../bin/test_metadata
+[ 79%] Built target test_bind_src_address
+cc: warning - lang-c++ is deprecated
+[ 79%] Linking CXX executable ../bin/test_router_handover
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 79%] Linking CXX executable ../bin/test_srcfd
+[ 79%] Built target test_capabilities
+[ 79%] Built target test_metadata
+cc: warning - lang-c++ is deprecated
+[ 79%] Built target test_router_handover
+[ 79%] Linking CXX executable ../bin/test_stream_timeout
+[ 79%] Linking CXX executable ../bin/test_xpub_manual
+[ 79%] Built target test_srcfd
+[ 79%] Linking CXX executable ../bin/test_xpub_topic
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 79%] Linking CXX executable ../bin/test_xpub_welcome_msg
+cc: warning - lang-c++ is deprecated
+[ 79%] Built target test_stream_timeout
+[ 80%] Built target test_xpub_manual
+[ 80%] Built target test_xpub_topic
+[ 81%] Built target test_xpub_welcome_msg
+[ 81%] Linking CXX executable ../bin/test_xpub_verbose
+[ 82%] Linking CXX executable ../bin/test_base85
+[ 82%] Linking CXX executable ../bin/test_bind_after_connect_tcp
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 82%] Linking CXX executable ../bin/test_sodium
+cc: warning - lang-c++ is deprecated
+[ 82%] Built target test_xpub_verbose
+[ 82%] Built target test_bind_after_connect_tcp
+[ 82%] Built target test_base85
+[ 83%] Linking CXX executable ../bin/test_monitor
+[ 84%] Built target test_sodium
+[ 84%] Linking CXX executable ../bin/test_socket_null
+[ 84%] Linking CXX executable ../bin/test_reconnect_ivl
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 84%] Linking CXX executable ../bin/test_reconnect_options
+cc: warning - lang-c++ is deprecated
+[ 85%] Built target test_socket_null
+[ 85%] Built target test_reconnect_ivl
+[ 85%] Built target test_monitor
+[ 86%] Built target test_reconnect_options
+[ 86%] Linking CXX executable ../bin/test_mock_pub_sub
+[ 86%] Linking CXX executable ../bin/test_tcp_accept_filter
+[ 86%] Linking CXX executable ../bin/test_security_gssapi
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 86%] Linking CXX executable ../bin/test_socks
+cc: warning - lang-c++ is deprecated
+[ 87%] Built target test_security_gssapi
+[ 87%] Built target test_mock_pub_sub
+[ 88%] Built target test_tcp_accept_filter
+[ 88%] Built target test_socks
+[ 88%] Linking CXX executable ../bin/test_connect_null_fuzzer
+[ 89%] Linking CXX executable ../bin/test_connect_fuzzer
+[ 89%] Linking CXX executable ../bin/test_bind_null_fuzzer
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 90%] Linking CXX executable ../bin/test_bind_fuzzer
+cc: warning - lang-c++ is deprecated
+[ 90%] Built target test_connect_null_fuzzer
+[ 90%] Built target test_connect_fuzzer
+[ 90%] Built target test_bind_null_fuzzer
+[ 90%] Linking CXX executable ../bin/test_ipc_wildcard
+cc: warning - lang-c++ is deprecated
+[ 90%] Built target test_bind_fuzzer
+[ 90%] Linking CXX executable ../bin/test_reqrep_ipc
+[ 90%] Linking CXX executable ../bin/test_pair_ipc
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 90%] Built target test_ipc_wildcard
+[ 90%] Linking CXX executable ../bin/test_rebind_ipc
+cc: warning - lang-c++ is deprecated
+[ 92%] Built target test_reqrep_ipc
+[ 91%] Linking CXX executable ../bin/test_proxy
+[ 93%] Built target test_pair_ipc
+cc: warning - lang-c++ is deprecated
+[ 93%] Linking CXX executable ../bin/test_proxy_hwm
+[ 94%] Built target test_rebind_ipc
+[ 94%] Linking CXX executable ../bin/test_proxy_single_socket
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 94%] Built target test_proxy
+[ 95%] Linking CXX executable ../bin/test_proxy_steerable
+cc: warning - lang-c++ is deprecated
+[ 95%] Built target test_proxy_hwm
+[ 95%] Linking CXX executable ../bin/test_proxy_terminate
+[ 96%] Built target test_proxy_single_socket
+cc: warning - lang-c++ is deprecated
+[ 96%] Linking CXX executable ../bin/test_getsockopt_memset
+cc: warning - lang-c++ is deprecated
+[ 96%] Linking CXX executable ../bin/test_filter_ipc
+[ 96%] Built target test_proxy_steerable
+cc: warning - lang-c++ is deprecated
+[ 96%] Built target test_proxy_terminate
+[ 97%] Linking CXX executable ../bin/test_stream_exceeds_buffer
+[ 97%] Built target test_getsockopt_memset
+[ 97%] Built target test_filter_ipc
+cc: warning - lang-c++ is deprecated
+[ 97%] Linking CXX executable ../bin/test_router_mandatory_hwm
+[ 97%] Linking CXX executable ../bin/test_use_fd
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 97%] Linking CXX executable ../bin/test_zmq_poll_fd
+[ 97%] Built target test_stream_exceeds_buffer
+cc: warning - lang-c++ is deprecated
+[ 97%] Built target test_router_mandatory_hwm
+[ 97%] Linking CXX executable ../bin/test_fork
+[ 97%] Built target test_use_fd
+[ 98%] Built target test_zmq_poll_fd
+cc: warning - lang-c++ is deprecated
+[ 98%] Linking CXX executable ../bin/test_qnx_transport
+cc: warning - lang-c++ is deprecated
+[100%] Built target test_fork
+[100%] Built target test_qnx_transport

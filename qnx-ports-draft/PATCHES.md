@@ -4,24 +4,30 @@
 submitted 2026-12-12 as
 https://github.com/qnx-ports/build-files/pull/377
 (`ports/zeromq/patches/` in that PR). The set in this
-directory was regenerated later on 2026-12-12 for wave 4
-(BATCH reply-before-enqueue in `qnx_engine.cpp`) and
-re-verified the same way; PR #377 has not been updated and
-still carries the wave-3 set.** The three patches below
-were produced from the working tree (`src/libzmq`) diff
-against the pristine libzmq **v4.3.5** tag, and verified by
-applying them in order to a fresh v4.3.5 checkout: all 21
-covered files reproduce the working tree byte-for-byte.
-They live in `qnx-ports-draft/patches/`.
+directory was regenerated on 2026-12-12 for wave 4
+(BATCH reply-before-enqueue in `qnx_engine.cpp`) and again
+on 2026-12-13 for wave 5 (IPC unbind canonicalisation in
+`src/socket_base.cpp` / `src/socket_base.hpp`), and
+re-verified the same way each time; PR #377 has not been
+updated and still carries the wave-3 set.** The three
+patches below were produced from the working tree
+(`src/libzmq`) diff against the pristine libzmq
+**v4.3.5** tag, and verified by applying them in order
+to a fresh v4.3.5 checkout: all 22 covered files
+reproduce the working tree byte-for-byte. They live in
+`qnx-ports-draft/patches/`.
 
 | Patch | Files | Lines | Content |
 |---|---|---|---|
 | `0001-qnx-transport-sources.patch` | 10 new | +1,899 | The `qnx://` transport itself (section A) |
-| `0002-qnx-transport-integration.patch` | 7 modified | +93 | libzmq integration points (section B) |
+| `0002-qnx-transport-integration.patch` | 8 modified | +144 / −4 | libzmq integration points (section B) |
 | `0003-qnx-build-and-tests.patch` | 4 (3 modified + 1 new) | +368 | CMake wiring, platform define, guest test (section C) |
 
-Total: 21 files, +2,360 / −0 (the integration is purely
-additive — no upstream lines are removed).
+Total: 22 files, +2,411 / −4. The only removed lines are
+in `src/socket_base.cpp`, where wave 5 rewrites the
+`term_endpoint` protocol dispatch (a 4-line ternary
+becomes an if/else that can also call the IPC
+canonicalisation); everything else is additive.
 
 ## A. New files — the `qnx://` transport (patch 0001)
 
@@ -40,7 +46,8 @@ All under `src/libzmq/src/`:
 | File | Change |
 |---|---|
 | `src/address.hpp` / `src/address.cpp` | `protocol_name::qnx`, `qnx_address_t` in the resolved-address union |
-| `src/socket_base.cpp` | bind/connect dispatch for the `qnx` protocol (mirrors the tipc/vmci blocks) |
+| `src/socket_base.cpp` | bind/connect dispatch for the `qnx` protocol (mirrors the tipc/vmci blocks); wave 5: `resolve_ipc_addr` — `term_endpoint` canonicalises the IPC path (`realpath()`, cwd fallback) when the literal lookup misses, fixing `zmq_unbind` ENOENT on QNX, whose `getsockname()` returns the canonicalised absolute path |
+| `src/socket_base.hpp` | declaration of `resolve_ipc_addr` (wave 5, `ZMQ_HAVE_IPC` guard) |
 | `src/session_base.cpp` | `start_connecting` wiring for the qnx connecter |
 | `src/options.hpp` / `src/options.cpp`, `include/zmq.h` | `ZMQ_QNX_PRIORITY` option (id 125, range −1..255, reader-thread priority) get/set plumbing |
 

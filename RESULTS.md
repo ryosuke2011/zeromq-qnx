@@ -457,6 +457,59 @@ tree and re-verified against a pristine v4.3.5 checkout
 Note the submitted PR #377 still carries the wave-3 patch
 set; the wave-4 set is local only.
 
+### Wave 5 — IPC unbind canonicalisation patch (implemented and guest-verified 2026-12-13)
+
+The wave-4 text said the remedy for the `test_reconnect_ivl`
+IPC failure "would be a libzmq-side canonicalisation patch,
+which is code-side and was out of scope for this wave."
+Wave 5 implements exactly that patch, following the
+existing `resolve_tcp_addr` precedent in the same function:
+
+- `src/socket_base.cpp` / `src/socket_base.hpp`: new
+  `socket_base_t::resolve_ipc_addr`, called from
+  `term_endpoint` for the `ipc` protocol. When the literal
+  endpoint string misses in the endpoints map, the path is
+  canonicalised the way QNX's `getsockname()` reports it:
+  `realpath()` first (the socket file still exists at
+  unbind time), with a cwd-join fallback if the file is
+  already gone. Abstract sockets (`@name`) are untouched.
+  When the literal lookup succeeds — always the case on
+  Linux, where `getsockname()` returns the path as bound —
+  the new code never runs, so behaviour elsewhere is
+  unchanged.
+
+**Status: measured 2026-12-13.** The user gave the
+explicit go-ahead to build and run this source tree, and
+the owed verification was executed end to end: rebuild of
+`build-tests-x86_64` (exit 0;
+`logs/build-tests-wave5-2026-12-13.log`), restage of
+`guest/stage3`, and a full-suite re-run in the guest
+(`logs/guest-tests-all-wave5-2026-12-13.log`):
+
+**89 PASS, 4 SKIP, 1 FAIL** — up from the wave-4 figure of
+88 PASS, 4 SKIP, 2 FAIL. `test_reconnect_ivl` now passes
+all three subtests, including `test_reconnect_ivl_ipc`
+(the `zmq_unbind` ENOENT is gone). The 4 skips are the
+fuzzers (rc=77), as before. The one remaining failure is
+`test_zmq_poll_fd` (UDP `sendto` to 0.0.0.0 → EACCES), the
+io-pkt stack behaviour root-caused in wave 4, which this
+patch does not touch and for which no library-side remedy
+exists. `test_system` passes in this run under the same
+documented setting as waves 3/4 (`ulimit -n 4096` in the
+run shell). A standalone repro run before the suite also
+confirmed the mechanism in isolation: `ZMQ_LAST_ENDPOINT`
+returns `ipc:///data/zmqtests/tmpXXXXXX/ipc` while
+`realpath()` of the bound relative path produces exactly
+the path component of that key, and the literal
+`zmq_unbind` then succeeds.
+
+The qnx-ports patch set has been regenerated for this
+change (patch 0002 gains `src/socket_base.hpp` and the
+extended `src/socket_base.cpp` hunk; 22 files total) and
+re-verified against a pristine v4.3.5 checkout — all 22
+files byte-identical (`qnx-ports-draft/PATCHES.md`). PR
+#377 still carries the wave-3 set.
+
 ## 7. Not measured / not done (honest list)
 
 - `qnx://` streaming throughput at 64 B still trails TCP
@@ -475,3 +528,8 @@ set; the wave-4 set is local only.
 - qnx-ports PR — submitted 2026-12-12:
   https://github.com/qnx-ports/build-files/pull/377 (see
   `qnx-ports-draft/`)
+- Wave-5 IPC unbind patch (§6): guest-verified
+  2026-12-13 — suite is now **89 PASS, 4 SKIP, 1 FAIL**;
+  patch set regenerated and re-verified (22 files). The
+  remaining FAIL, `test_zmq_poll_fd`, is the wave-4
+  io-pkt EACCES case with no library-side remedy

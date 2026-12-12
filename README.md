@@ -16,14 +16,14 @@ IPC, absent from TCP loopback — comes along for free.
 [PROGRESS.md](PROGRESS.md) · **Measured results**:
 [RESULTS.md](RESULTS.md) · raw logs in [logs/](logs/)
 
-## Status (2026-12-12, as measured)
+## Status (2026-12-13, as measured)
 
 | # | Deliverable | State |
 |---|---|---|
 | D1 | libzmq 4.3.5 cross-built for QNX 8.0 x86_64 **and aarch64le** | ✅ built (x86_64 guest-run; aarch64le build-verified only) |
 | D2 | `qnx://` transport (`qnx_address`, `qnx_engine`, `qnx_listener`, `qnx_connecter`) | ✅ implemented, guest-verified |
 | D3 | `ZMQ_QNX_PRIORITY` socket option (id 125, range −1..255) | ✅ implemented, exercised in guest test (man-page-style doc not yet written) |
-| D4 | Upstream tests in guest + new `tests/test_qnx_transport.cpp` | ✅ full 94-binary run: 88 PASS / 4 SKIP / 2 environmental FAIL (2026-12-12); transport suite ALL PASS, 5 cases incl. PUB/SUB |
+| D4 | Upstream tests in guest + new `tests/test_qnx_transport.cpp` | ✅ full 94-binary run: 89 PASS / 4 SKIP / 1 environmental FAIL (2026-12-13, wave 5 — the IPC unbind ENOENT is fixed in libzmq; the remaining FAIL is the io-pkt UDP case); transport suite ALL PASS, 5 cases incl. PUB/SUB |
 | D5 | Benchmarks: `qnx://` vs `tcp://127.0.0.1` vs `inproc://` | ✅ measured 2026-12-11 — `qnx://` latency beats TCP loopback ~15 %; throughput lower (rendezvous design, see RESULTS.md §6) |
 | D6 | One-command `build-qnx.sh` reproducibility script | ⏳ not yet written (all steps recorded in PROGRESS.md, currently run manually) |
 | D7 | qnx-ports/build-files port + PR | ✅ submitted 2026-12-12 — [qnx-ports/build-files#377](https://github.com/qnx-ports/build-files/pull/377) (port files in [qnx-ports-draft/](qnx-ports-draft/)) |
@@ -34,9 +34,15 @@ IPC, absent from TCP loopback — comes along for free.
 - **Upstream suite**: originally a 27-test subset (27/27 PASS,
   `logs/guest-tests-2026-12-11.log`); on 2026-12-12 the full
   set of 94 `test_*` binaries was run — **88 PASS, 4 SKIP
-  (fuzzers), 2 FAIL**, both failures guest-environment issues
-  in other transports (`logs/guest-tests-all-wave3-2026-12-12.log`,
-  accounting in RESULTS.md §6 wave 3).
+  (fuzzers), 2 FAIL** (`logs/guest-tests-all-wave3-2026-12-12.log`,
+  accounting in RESULTS.md §6 wave 3). Re-run on 2026-12-13
+  with the wave-5 IPC unbind canonicalisation patch in
+  libzmq: **89 PASS, 4 SKIP, 1 FAIL** — `test_reconnect_ivl`
+  (IPC unbind) now passes; the only remaining failure is
+  `test_zmq_poll_fd` (UDP `sendto` to 0.0.0.0 rejected by
+  the QNX io-pkt stack; no library-side remedy —
+  `logs/guest-tests-all-wave5-2026-12-13.log`, RESULTS.md
+  §6 wave 5).
 - **`qnx://` transport suite** (`tests/test_qnx_transport.cpp`) —
   **ALL PASS, 5 cases** (`logs/test_qnx_transport-wave3-2026-12-12.log`):
   PAIR ping-pong + 3-part multipart integrity, REQ/REP round trips,

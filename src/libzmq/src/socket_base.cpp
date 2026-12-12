@@ -1160,6 +1160,42 @@ zmq::socket_base_t::resolve_tcp_addr (std::string endpoint_uri_pair_,
     return endpoint_uri_pair_;
 }
 
+#if defined ZMQ_HAVE_IPC
+std::string
+zmq::socket_base_t::resolve_ipc_addr (std::string endpoint_uri_pair_,
+                                      const char *ipc_address_)
+{
+    // The resolved last_endpoint is used as a key in the endpoints map.
+    // The address passed by the user might not match in the IPC case on
+    // platforms whose getsockname () returns the canonicalised path of
+    // a UNIX domain socket instead of the path exactly as bound (QNX:
+    // a relative path is made absolute and symlinks are resolved, where
+    // Linux returns the path as bound), so try to canonicalise before
+    // giving up.
+    if (_endpoints.find (endpoint_uri_pair_) == _endpoints.end ()) {
+        const std::string path (ipc_address_);
+        //  Abstract sockets ("@name") have no filesystem path to
+        //  canonicalise.
+        if (!path.empty () && path[0] != '@') {
+            char resolved[PATH_MAX];
+            if (realpath (path.c_str (), resolved) != NULL) {
+                endpoint_uri_pair_ =
+                  std::string (protocol_name::ipc) + "://" + resolved;
+            } else if (path[0] != '/') {
+                //  The socket file is already gone; fall back to making
+                //  the path absolute against the working directory.
+                char cwd[PATH_MAX];
+                if (getcwd (cwd, sizeof cwd) != NULL) {
+                    endpoint_uri_pair_ = std::string (protocol_name::ipc)
+                                         + "://" + cwd + "/" + path;
+                }
+            }
+        }
+    }
+    return endpoint_uri_pair_;
+}
+#endif
+
 void zmq::socket_base_t::add_endpoint (
   const endpoint_uri_pair_t &endpoint_pair_, own_t *endpoint_, pipe_t *pipe_)
 {
@@ -1212,10 +1248,17 @@ int zmq::socket_base_t::term_endpoint (const char *endpoint_uri_)
                  : _inprocs.erase_pipes (endpoint_uri_str);
     }
 
-    const std::string resolved_endpoint_uri =
-      uri_protocol == protocol_name::tcp
-        ? resolve_tcp_addr (endpoint_uri_str, uri_path.c_str ())
-        : endpoint_uri_str;
+    std::string resolved_endpoint_uri = endpoint_uri_str;
+    if (uri_protocol == protocol_name::tcp) {
+        resolved_endpoint_uri =
+          resolve_tcp_addr (endpoint_uri_str, uri_path.c_str ());
+    }
+#if defined ZMQ_HAVE_IPC
+    else if (uri_protocol == protocol_name::ipc) {
+        resolved_endpoint_uri =
+          resolve_ipc_addr (endpoint_uri_str, uri_path.c_str ());
+    }
+#endif
 
     //  Find the endpoints range (if any) corresponding to the endpoint_uri_pair_ string.
     const std::pair<endpoints_t::iterator, endpoints_t::iterator> range =
