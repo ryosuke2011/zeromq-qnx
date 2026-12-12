@@ -405,10 +405,10 @@ index 0000000..6a62924
 +#endif
 diff --git a/src/qnx_engine.cpp b/src/qnx_engine.cpp
 new file mode 100644
-index 0000000..5f25ccf
+index 0000000..e050d74
 --- /dev/null
 +++ b/src/qnx_engine.cpp
-@@ -0,0 +1,789 @@
+@@ -0,0 +1,809 @@
 +/* SPDX-License-Identifier: MPL-2.0 */
 +
 +#include "precompiled.hpp"
@@ -774,12 +774,30 @@ index 0000000..5f25ccf
 +                MsgError (rx.rcvid, EIO);
 +                continue;
 +            }
-+            //  Parse the container: uint32 count, then per frame a
-+            //  uint32 flags word, a uint32 length and the payload.
-+            //  Any inconsistency rejects the whole batch; the frames
-+            //  are enqueued individually, in order, so the frame
-+            //  stream the session sees is identical to the DATA
-+            //  form's.
++            //  Wave 4: validate, reply, then enqueue. The container
++            //  is uint32 count, then per frame a uint32 flags word,
++            //  a uint32 length and the payload. Pass 1 walks the
++            //  container with the same bounds checks as before and
++            //  records each frame's slice - no payload copies. Any
++            //  inconsistency rejects the whole batch with EPROTO,
++            //  exactly as before, and before any reply. Once the
++            //  container is known-good, every byte the sender sent
++            //  is already in this local buffer, so the sender is
++            //  released immediately (pass 2); the per-frame copies
++            //  and queueing (pass 3) then overlap with the sender
++            //  preparing its next batch instead of extending the
++            //  rendezvous. The frame stream the session sees is
++            //  identical to the DATA form's and to the previous
++            //  BATCH handling: same frames, same order, same
++            //  queue-full backpressure (the next MsgSend simply
++            //  waits in the kernel until this loop receives it).
++            struct frame_slice_t
++            {
++                uint32_t flags;
++                uint32_t offset;
++                uint32_t length;
++            };
++            frame_slice_t slices[qnx_batch_max_frames];
 +            const char *p = payload.data ();
 +            const char *const end = p + payload.size ();
 +            uint32_t count = 0;
@@ -789,7 +807,6 @@ index 0000000..5f25ccf
 +                p += sizeof (count);
 +                malformed = count < 2 || count > qnx_batch_max_frames;
 +            }
-+            std::deque<frame_t> frames;
 +            for (uint32_t i = 0; !malformed && i < count; ++i) {
 +                uint32_t flags = 0;
 +                uint32_t length = 0;
@@ -805,11 +822,11 @@ index 0000000..5f25ccf
 +                    malformed = true;
 +                    break;
 +                }
-+                frame_t frame;
-+                frame.more = (flags & qnx_flag_more) != 0;
-+                frame.data.assign (p, length);
++                slices[i].flags = flags;
++                slices[i].offset =
++                  static_cast<uint32_t> (p - payload.data ());
++                slices[i].length = length;
 +                p += length;
-+                frames.push_back (frame);
 +            }
 +            if (!malformed && p != end) {
 +                malformed = true;
@@ -818,21 +835,24 @@ index 0000000..5f25ccf
 +                MsgError (rx.rcvid, EPROTO);
 +                continue;
 +            }
++            MsgReply (rx.rcvid, 0, NULL, 0);
 +            bool enqueued = true;
-+            for (std::deque<frame_t>::const_iterator it = frames.begin ();
-+                 it != frames.end (); ++it) {
-+                if (!enqueue_frame_noreply (*it)) {
++            for (uint32_t i = 0; i < count; ++i) {
++                frame_t frame;
++                frame.more = (slices[i].flags & qnx_flag_more) != 0;
++                frame.data.assign (payload.data () + slices[i].offset,
++                                   slices[i].length);
++                if (!enqueue_frame_noreply (frame)) {
 +                    enqueued = false;
 +                    break;
 +                }
 +            }
 +            if (!enqueued) {
-+                //  Engine is going away; release the blocked
-+                //  sender with an error, as in the DATA path.
-+                MsgError (rx.rcvid, EPIPE);
++                //  Engine is going away. The sender already has
++                //  its reply; the session is being torn down, so
++                //  there is nothing further to release.
 +                break;
 +            }
-+            MsgReply (rx.rcvid, 0, NULL, 0);
 +            poke ();
 +            continue;
 +        }

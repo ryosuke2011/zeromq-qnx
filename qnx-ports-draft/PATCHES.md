@@ -1,23 +1,26 @@
-# Patch set — ZeroMQ QNX port (GENERATED, submitted)
+# Patch set — ZeroMQ QNX port (GENERATED; PR #377 carries the wave-3 set)
 
-**Status: generated, verified, and submitted 2026-12-12 as
+**Status: the wave-3 set was generated, verified, and
+submitted 2026-12-12 as
 https://github.com/qnx-ports/build-files/pull/377
-(`ports/zeromq/patches/` in that PR).** The three
-patches below were produced from the working tree (`src/libzmq`)
-diff against the pristine libzmq **v4.3.5** tag, regenerated on
-2026-12-12 for the brush-up wave (wave-2 batching, wave-3
-scatter/gather batch send, and the PUB/SUB subscription wire
-encoding), and verified by applying them in order to a fresh
-v4.3.5 checkout: all 21 covered files reproduce the working tree
-byte-for-byte. They live in `qnx-ports-draft/patches/`.
+(`ports/zeromq/patches/` in that PR). The set in this
+directory was regenerated later on 2026-12-12 for wave 4
+(BATCH reply-before-enqueue in `qnx_engine.cpp`) and
+re-verified the same way; PR #377 has not been updated and
+still carries the wave-3 set.** The three patches below
+were produced from the working tree (`src/libzmq`) diff
+against the pristine libzmq **v4.3.5** tag, and verified by
+applying them in order to a fresh v4.3.5 checkout: all 21
+covered files reproduce the working tree byte-for-byte.
+They live in `qnx-ports-draft/patches/`.
 
 | Patch | Files | Lines | Content |
 |---|---|---|---|
-| `0001-qnx-transport-sources.patch` | 10 new | +1,879 | The `qnx://` transport itself (section A) |
+| `0001-qnx-transport-sources.patch` | 10 new | +1,899 | The `qnx://` transport itself (section A) |
 | `0002-qnx-transport-integration.patch` | 7 modified | +93 | libzmq integration points (section B) |
 | `0003-qnx-build-and-tests.patch` | 4 (3 modified + 1 new) | +368 | CMake wiring, platform define, guest test (section C) |
 
-Total: 21 files, +2,340 / −0 (the integration is purely
+Total: 21 files, +2,360 / −0 (the integration is purely
 additive — no upstream lines are removed).
 
 ## A. New files — the `qnx://` transport (patch 0001)
@@ -28,7 +31,7 @@ All under `src/libzmq/src/`:
 |---|---|
 | `qnx_transport.hpp` / `qnx_transport.cpp` | Wire format (12-byte header `{type, flags, length}`) + handshake structs (HELLO/READY) |
 | `qnx_address.hpp` / `qnx_address.cpp` | Endpoint parse/validate for `qnx://<name>` |
-| `qnx_engine.hpp` / `qnx_engine.cpp` | `i_engine` implementation: reader thread (`MsgReceive`), bounded handoff queue, signaler poke, `MsgSendv` output with wave-2 frame batching (wave-3: scatter/gather, no marshalling copy), subscription frames re-encoded in ZMTP wire form (0x01/0x00 + topic) so PUB/SUB works, disconnect-pulse teardown |
+| `qnx_engine.hpp` / `qnx_engine.cpp` | `i_engine` implementation: reader thread (`MsgReceive`), bounded handoff queue, signaler poke, `MsgSendv` output with wave-2 frame batching (wave-3: scatter/gather, no marshalling copy; wave-4: BATCH receive validates, replies, then enqueues), subscription frames re-encoded in ZMTP wire form (0x01/0x00 + topic) so PUB/SUB works, disconnect-pulse teardown |
 | `qnx_listener.hpp` / `qnx_listener.cpp` | `name_attach` endpoint, accept loop, per-connection channel creation, engine factory |
 | `qnx_connecter.hpp` / `qnx_connecter.cpp` | `name_open`, reconnect backoff against the standard ZMQ reconnect options, engine factory |
 

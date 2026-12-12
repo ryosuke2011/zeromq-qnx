@@ -1,0 +1,66 @@
+=== WAVE 4 SESSION LOG (2026-12-12, QNX 8.0 QEMU x86_64 guest) ===
+Raw outputs captured from the guest serial console. See RESULTS.md
+section 6 "Wave 4" for the analysis. The session was cut short by
+the loss of the host environment (QEMU) before the final A/B pair
+completed; what was captured is recorded here verbatim.
+
+--- 1. Environment probes (tools/probe_env.c, run in /tmp/probe) ---
+IPC bind(tmpPRBDIR/ipc) rc=0 errno=3
+IPC stat(path) after bind rc=0 errno=3
+IPC getsockname rc=0 errno=3 sun_path='/data/var/tmp/probe/tmpPRBDIR/ipc' len=36
+IPC connect rc=-1 errno=261
+IPC accept rc=-1 errno=22
+IPC stat(path) after client session rc=0 errno=22
+IPC unlink(path) rc=0 errno=22
+UDP bind(INADDR_ANY:0) rc=0 errno=22
+UDP getsockname rc=0 addr=0.0.0.0 port=21467
+UDP sendto(getsockname addr 0.0.0.0) rc=-1 errno=13 (Permission denied)
+UDP sendto(127.0.0.1) rc=10 errno=0 (No error)
+UDP recv after loopback send rc=10 errno=0
+
+Guest network state at the time: lo0 UP with 127.0.0.1/8,
+vtnet0 10.0.2.15/24, default route via 10.0.2.2.
+sysctl net.inet lists portrange/forwarding/ttl-class knobs only;
+no knob governs INADDR_ANY destination handling or AF_UNIX
+getsockname canonicalisation.
+(Note: the probe's own connect used sizeof(sockaddr_un) as the
+address length and failed with errno 261; the getsockname result
+above is the load-bearing observation and is independent of it.
+The test suite's own IPC connect path works - the bounce in
+test_reconnect_ivl passes before the unbind is reached.)
+
+--- 2. The two failing tests, re-run (wave-3 library) ---
+test_reconnect_ivl.cpp:19:test_reconnect_ivl_ipc:FAIL: zmq_unbind (sb_, my_endpoint_) failed, errno = 2 (No such file or directory)
+test_reconnect_ivl.cpp:80:test_reconnect_ivl_tcp_ipv4:PASS
+test_reconnect_ivl.cpp:81:test_reconnect_ivl_tcp_ipv6:PASS
+test_zmq_poll_fd.cpp:41:test_poll_fd:FAIL: sendto ( send_socket, buf, 10, 0, (struct sockaddr *) &saddr, sizeof (saddr)) failed, errno = 13 (Permission denied)
+
+--- 3. Correctness gate, wave-4 library ---
+test_qnx_transport with the wave-4 libzmq: ALL PASS
+(case 1 PAIR + multipart, case 2 REQ/REP, case 3 ROUTER/DEALER,
+ case 4 peer death, case 5 PUB/SUB topic filtering)
+
+--- 4. Bench A/B, session 1 (run_bench4.sh: run_bench.sh tools and
+       sizes/counts, priority demo omitted) ---
+OLD lib (wave-3), complete:
+  LAT tcp 64B        3,854.643 us   LAT qnx 64B   3,487.464 us
+  LAT qnx 1KiB       2,973.081 us
+  THR tcp 64B       33,221 msg/s    THR tcp 1KiB   4,004 msg/s
+  THR qnx 64B       10,897 msg/s    THR qnx 1KiB   8,311 msg/s
+NEW lib (wave-4), partial - the run stalled in the TCP 1KiB
+local_thr step (a code path this wave does not touch) and was
+interrupted; the qnx:// THR steps of this run never executed:
+  LAT tcp 64B        2,814.116 us   LAT qnx 64B   2,882.119 us
+  LAT qnx 1KiB       2,731.829 us
+  THR tcp 64B       32,560 msg/s    THR tcp 1KiB   (stalled)
+
+--- 5. Bench A/B, session 2 (run_thr4.sh, THR only; host under
+       heavy load, absolute values depressed for every
+       transport) ---
+OLD lib (wave-3), complete:
+  THR tcp 64B        8,067 msg/s
+  THR qnx 64B        4,813 msg/s    THR qnx 1KiB   2,613 msg/s
+NEW lib (wave-4): the console client was killed mid-run and the
+host environment (QEMU) was lost before the results file could
+be read back; thr4_new.txt remains inside the guest disk image,
+unread. No new-lib THR numbers exist for this session.

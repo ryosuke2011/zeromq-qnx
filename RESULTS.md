@@ -357,12 +357,114 @@ The qnx-ports patch set was regenerated for the wave-3 tree
 and re-verified against a pristine v4.3.5 checkout (all 21
 files byte-identical; `qnx-ports-draft/PATCHES.md`).
 
+### Wave 4 — the 2 FAILs root-caused; BATCH reply-before-enqueue (measured 2026-12-12)
+
+**The 2 upstream-suite FAILs: causes proven, not inferred.**
+Both tests were re-run and failed identically
+(`logs/wave4-2026-12-12.log`), and a dedicated probe
+(`tools/probe_env.c`) isolated the stack behaviour behind
+each. The wave-3 text called both "guest-environment
+issues"; the precise causes are QNX stack semantics that
+differ from Linux, and neither yields to a guest-environment
+setting — so the suite count stays **88 PASS, 4 SKIP,
+2 FAIL**, now with the causes on record:
+
+- `test_reconnect_ivl` (IPC subtest), `zmq_unbind` →
+  **ENOENT**. The test's endpoint is a *relative* path
+  (`ipc://tmpXXXXXX/ipc`, from `mkdtemp` in the cwd).
+  libzmq's bind stores the endpoint key from the listener's
+  `get_local_address()`, which is built from
+  `getsockname()`. The probe shows QNX's `getsockname()` on
+  an AF_UNIX socket returns the **canonicalised absolute
+  path** (bound as `tmpPRBDIR/ipc`, reported as
+  `/data/var/tmp/probe/tmpPRBDIR/ipc` — cwd *and* the
+  `/tmp` → `/data/var/tmp` symlink resolved), where Linux
+  returns the path as bound. `zmq_unbind` looks the literal
+  relative string up in the endpoint map, misses, and
+  returns ENOENT. No guest setting (cwd, filesystem layout,
+  permissions) can make the two strings agree — the
+  canonical form is always absolute — so there is no
+  environment-side fix; the remedy would be a libzmq-side
+  canonicalisation patch, which is code-side and was out of
+  scope for this wave. The close path is unaffected
+  (`test_rebind_ipc`, which closes instead of unbinding,
+  passes).
+- `test_zmq_poll_fd`, UDP `sendto` → **EACCES**. The test
+  sends to the address returned by `getsockname()` on a
+  socket bound to `INADDR_ANY`, i.e. destination
+  **0.0.0.0**. The probe shows QNX's io-pkt stack rejects
+  that with EACCES (0.0.0.0 is treated as a broadcast-class
+  destination, which requires `SO_BROADCAST` — the test
+  does not set it), while the identical datagram addressed
+  to 127.0.0.1 is delivered and received. Linux instead
+  routes 0.0.0.0 to the local host. `sysctl net.inet` on
+  the guest exposes no knob for this. No environment-side
+  fix exists.
+
+**The optimisation: BATCH path replies before enqueueing.**
+The reader loop's BATCH branch was restructured into three
+passes over the received container: (1) validate the
+container with the identical bounds checks, recording each
+frame's slice — malformed batches still get `MsgError`
+EPROTO before any reply; (2) `MsgReply` immediately — at
+that point every byte the sender sent is already in the
+reader's local buffer, so the rendezvous no longer extends
+across the parse, the per-frame copies and the queueing;
+(3) materialise the frames directly into the receive queue
+(the previous code's intermediate `std::deque<frame_t>`
+copy is gone as a consequence). Same frames, same order,
+same queue-full backpressure (a following `MsgSend` simply
+waits in the kernel until the loop receives it). The DATA
+path and the wire format are untouched. Correctness gate:
+`test_qnx_transport` with the wave-4 library is **ALL PASS**
+(5 cases, including PUB/SUB).
+
+**Measurement: incomplete — recorded as such, not spun.**
+Two same-session A/B attempts were made with the wave-3
+library as "old" (`logs/wave4-2026-12-12.log`):
+
+- Session 1 (full bench minus the priority demo): old
+  complete (THR `qnx://` 10,897 msg/s at 64 B, 8,311 at
+  1 KiB; TCP 33,221 / 4,004). New completed the latency
+  runs — `qnx://` 2,882 µs at 64 B and 2,732 µs at 1 KiB
+  vs old 3,487 / 2,973 µs — and THR TCP 64 B (32,560 vs
+  33,221), then stalled inside the **TCP** 1 KiB
+  `local_thr` step, a code path this wave does not touch,
+  and was interrupted; the `qnx://` THR steps of that run
+  never executed. The TCP latency baseline also moved
+  between the two runs (3,855 → 2,814 µs), so even the
+  latency delta cannot be attributed to the change.
+- Session 2 (THR only, host under heavy load): old
+  complete (TCP 8,067; `qnx://` 4,813 at 64 B, 2,613 at
+  1 KiB). The new run's console client was killed mid-run
+  and the host environment (QEMU) was then lost entirely;
+  the results file remains inside the guest disk image,
+  unread.
+
+**Verdict: the wave-4 throughput effect is not
+established.** The change is kept — it removes measured
+serial work (copies plus rendezvous time) from the
+documented bottleneck path and passes the full transport
+suite — but no improvement is claimed: the one paired
+session that produced `qnx://` throughput for both
+libraries does not exist. Re-measurement is owed whenever
+the guest environment is available again; §7 keeps the
+64 B gap listed as open.
+
+The qnx-ports patch set was regenerated for the wave-4
+tree and re-verified against a pristine v4.3.5 checkout
+(all 21 files byte-identical; `qnx-ports-draft/PATCHES.md`).
+Note the submitted PR #377 still carries the wave-3 patch
+set; the wave-4 set is local only.
+
 ## 7. Not measured / not done (honest list)
 
 - `qnx://` streaming throughput at 64 B still trails TCP
-  loopback after wave 3 (§6); the remaining gap is per-batch
-  rendezvous scheduling plus reply-after-copy on the reader
-  side
+  loopback after wave 3 (§6). Wave 4 (§6) restructured the
+  reader side's reply-after-copy, but its throughput effect
+  is **not established** — the paired re-measurement was
+  lost with the guest environment and is still owed; the
+  per-batch rendezvous scheduling gap remains regardless
 - aarch64le execution — not possible with the free SDP (§4)
 - CURVE / libsodium — not ported; build is `WITH_LIBSODIUM=OFF`
 - WebSocket transport — builds, not guest-tested
